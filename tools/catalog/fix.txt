@@ -1,4 +1,0 @@
-# playable scores an uploader filed under the wrong piece:  score id | composer | right key | title | why
-schubert-d969-9319 | Franz Schubert | d779/13 | Waltz No. 13 in A major, from Valses sentimentales | compared with the Universal Edition, 1928, p. 36
-schubert-d969-12-f207 | Franz Schubert | d969/9 | Waltz No. 9 in A minor, from Valses nobles | "12 Valses" in the title was taken for the number
-burgmuller-op100-2-820a | Claude Debussy | l66/1 | Arabesque No. 1

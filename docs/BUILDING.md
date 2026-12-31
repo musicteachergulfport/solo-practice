@@ -6,10 +6,11 @@
 | `scores/<piece>/score.txt` | our own transcription, checked against a printed score. Format: `docs/FORMAT.md` |
 | `tools/score.py` | checks a transcription (beats, slurs, ties, range) and writes MusicXML |
 | `tools/engrave.py` | MusicXML, .mxl or kern to a piece for the player: Verovio's drawing plus timing. Refuses a score that is not for one player on two staves, or whose timing is unclear |
+| `scores/<piece>/about.txt` | when it was added, its Wikipedia articles, note and videos; `tools/about.py <piece>` fetches them |
 | `tools/build.py` | builds `dist/` (not in git) |
 | `tools/preview.py` | one self-contained file with one piece, to try before publishing |
 | `tools/make_piano.py`, `make_drums.py` | made `player/piano/` and `player/drums.json` once |
-| `player/template.html` | the practice screen; `check.js` Test Me, `listen.js` and `ear.json` the listener, `rhythms.js` the grooves, `boot.js` opens a piece by `?p=<id>` |
+| `player/template.html` | the practice screen; `check.js` Test Me, `listen.js` and `ear.json` the listener, `rhythms.js` the grooves, `home.js` the front page, `boot.js` opens a piece by `?p=<id>` |
 | `tests/` | `tests/run.sh`; `lib.js` serves `dist/` and opens a piece |
 
 ## A piece (`dist/pieces/<id>.json`)
@@ -32,16 +33,9 @@ New here:
 - Crescendo signs need real positions in the MusicXML; `<offset>` is ignored for them.
 - The drawing's staff lines overlap measures by 13 units; compare x positions with some tolerance.
 
-## The catalogue (finding music)
-`player/find.js` is the search page, piece page, previews and requests. It reads three lists that `tools/build.py` renews through `tools/catalog/index.py`:
-- `find.json`: pieces with playable versions, and famous pieces. `titles.json`: all other titles in IMSLP's keyboard categories. `about.json`: saved history.
-- `composers.txt` (who, spellings, dates), `famous.txt` (well-known pieces, other names, also the order of importance), `wiki.txt` (piece to article), `imslp.txt` (scans filed under another name), `videos.txt`, `notes.txt`: written by hand; edit these to correct the page.
-- `works.py` turns a title into composer and key (`op27/2`, `bwva132`), so all versions of a piece meet on one page.
-- `gather.py` chooses playable scores for `scores/library/` from PDMX, the KernScores collections and MuseTrainer. Only needed to widen the catalogue; each file is engraved in a helper process because a damaged one can crash Verovio.
-- `sets.json`: what is inside every set, suite and sonata, so that a student picks one piece. `pages.py` (IMSLP's page notes, fifty titles a call) → `parts.py` → `catalog/setlist.json`; `index.py` adds which numbers are ready. `fix.txt` corrects scores an uploader filed under the wrong piece. `hands.py` lists scans that are not for solo piano.
-- `player/hunt.js` searches the Internet Archive while the student waits: titles in several languages, then the page-by-page words inside collected volumes (`_hocr_pageindex`, `_hocr_searchtext`), and opens the book at the piece. The same hunt runs from the command line for a request: `tools/catalog/hunt.js`. Only books at least 95 years old. A leaf's picture is one less than its place in the index when the scan has a colour card.
-- `lists.py` fetches the IMSLP titles (api.php, allowed by its robots.txt) and the names in the Internet Archive's IMSLP collection. `about.py` and `videos.py` do the history and check the videos.
+## The front page
+`player/home.js`: the library (every piece in `scores/`, newest first), one page per piece with its story and performances, and "Add new". `tools/build.py` writes `dist/library.json` from the `score.txt` headers and `scores/<piece>/about.json`; `tools/about.py` makes `about.json` from `about.txt`.
 
-Decisions: many versions with a preview drawn from the same notes that open in practice, and the student's choice is final. Scans are shown from the Internet Archive's page pictures, never copied. History for pieces without a saved article is looked up live in the student's browser; a match must name the composer and must not carry another number. Licences: PDMX's no-licence-conflict set (CC0 or public domain), KernScores collections as CC BY-NC-SA 4.0 with credit on each card. Not used: craigsapp/chopin-preludes ("Copyright 2008", no licence). Bartók is left out (Mikrokosmos is protected); composers marked `<1931` need a look at each piece's date.
+"Add new" takes photos or a PDF. Photos are made smaller, which also removes the place and time a phone stores in them. The device's share sheet sends them with a message to the teacher; the message has a link that opens Claude with the request typed. That link cannot carry files, so the teacher attaches the pages. Nothing is uploaded to a server, and there is none.
 
-`dist/pieces/made.json` says what each finished piece was made from. A fresh copy of the project takes the finished pieces from the `gh-pages` branch, so a build engraves only what is new.
+Decisions of the teacher (December 2026): everything goes through the teacher, no automatic service. The library shows only pieces added this way. An earlier version searched a catalogue of 60,000 titles, had 1,413 ready scores and hunted through scanned books; it was dropped as too fiddly. It is all in commit 6484cf5 if it is ever wanted.

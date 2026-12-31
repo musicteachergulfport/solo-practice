@@ -1,0 +1,24 @@
+// the library, a piece's story, and sending photos or a PDF to the teacher
+const {open,ok,O,launch,serve}=require('./lib.js'),fs=require('fs');
+(async()=>{
+const share=()=>{window.sent=[];navigator.canShare=()=>true;navigator.share=async o=>{sent.push({text:o.text,files:await Promise.all(o.files.map(async f=>({n:f.name,t:f.type,s:f.size,h:[...new Uint8Array(await f.arrayBuffer())].slice(0,3000).map(c=>String.fromCharCode(c)).join('')})))})}};
+const [b,p,u]=await open(null,1180,820,{init:share});await p.waitForSelector('.lib .card');
+const ids=JSON.parse(fs.readFileSync(__dirname+'/../dist/library.json')).map(x=>x.id);ok('the library shows every piece that was added',await p.locator('.lib .card').count()==ids.length&&!ids.includes('_test'),ids.join(' '));
+ok('the facts read well',(await p.textContent('.card:has-text("Minuet") .tags'))=='16 measures3/41 flat');await p.waitForSelector('.lib .thumb div');await p.waitForTimeout(700);await p.screenshot({path:O+'home.png'});
+await p.click('.card:has-text("Musette") .btn');await p.waitForSelector('.about, aside');ok('a piece has its story and performances',(await p.textContent('.piece')).includes('Anna Magdalena')&&await p.locator('.vid').count()==2);await p.waitForTimeout(500);await p.screenshot({path:O+'piece.png'});
+await p.click('.piece .go1');await p.waitForFunction(()=>window.solo,null,{timeout:20000});ok('Practice opens the practice screen',await p.isVisible('#play'));await p.click('#leave');await p.waitForSelector('.lib .card');ok('back returns to the library',true);
+// a large photo that carries a place, as a phone writes it, and a PDF
+const jpg=Buffer.from(await p.evaluate(async()=>{const c=document.createElement('canvas');c.width=3000;c.height=4000;const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,3000,4000);x.fillStyle='#000';for(let i=0;i<40;i++)x.fillRect(200,300+i*80,2600,6);return c.toDataURL('image/jpeg',.9).split(',')[1]}),'base64');
+const app=Buffer.concat([Buffer.from([0xff,0xe1,0,22]),Buffer.from('Exif\0\0GPS-SECRET-XY')]),photo=Buffer.concat([jpg.subarray(0,2),app,jpg.subarray(2)]);
+await p.click('.add');await p.waitForSelector('.addp');ok('nothing can be sent without pages',await p.isDisabled('.addp .go1'));
+await p.setInputFiles('input[type=file][multiple]',[{name:'IMG_1.JPG',mimeType:'image/jpeg',buffer:photo},{name:'notes.txt',mimeType:'text/plain',buffer:Buffer.from('x')},{name:'scan.pdf',mimeType:'application/pdf',buffer:Buffer.from('%PDF-1.4 x')}]);
+await p.waitForFunction(()=>document.querySelectorAll('.pages figure').length==2);ok('a name is needed',await p.isDisabled('.addp .go1'));ok('other files are refused in words',(await p.textContent('.addp')).includes('Only photos and PDF'));
+await p.fill('label:nth-of-type(1) input','Waltz in A minor');await p.fill('label:nth-of-type(2) input','Chopin');await p.fill('label:nth-of-type(3) input','measures 1 to 16');await p.waitForTimeout(200);await p.screenshot({path:O+'add.png'});
+await p.click('[aria-label="Move earlier"]');await p.click('.addp .go1');await p.waitForFunction(()=>sent.length);const s=(await p.evaluate(()=>sent))[0];
+ok('pages go along, named and in the chosen order',s.files.map(f=>f.n).join('|')=='Waltz in A minor - page 1.pdf|Waltz in A minor - page 2.jpg',s.files.map(f=>f.n+' '+f.s).join(', '));ok('the photo no longer tells where it was taken',!s.files[1].h.includes('SECRET')&&photo.includes('SECRET'));
+const q=new URL(s.text.match(/https:\S+/)[0]);ok('the teacher link carries the request',q.searchParams.get('repo')=='musicteachergulfport/solo-practice'&&q.searchParams.get('q')=='Add this piece to Solo Practice from the attached pages: Waltz in A minor by Chopin (only measures 1 to 16).',q.searchParams.get('q'));
+await p.click('text=Add another');ok('the next one starts empty',await p.locator('.pages figure').count()==0&&await p.inputValue('label:nth-of-type(1) input')=='');
+await p.evaluate(()=>{navigator.canShare=()=>false});await p.setInputFiles('input[type=file][multiple]',{name:'a.jpg',mimeType:'image/jpeg',buffer:jpg});await p.fill('label:nth-of-type(1) input','Test');await p.click('.addp .go1:not(:disabled)');await p.waitForSelector('a[href^=mailto]');ok('a computer that cannot share gets the email and the instruction',(await p.textContent('.after')).includes('attach the same photos'));
+await p.setViewportSize({width:390,height:844});await p.evaluate(()=>document.getElementById('home').scrollTop=0);await p.screenshot({path:O+'add-phone.png'});ok('nothing sticks out on a phone',await p.evaluate(()=>document.getElementById('home').scrollWidth<=390));
+await p.goto(u);await p.waitForSelector('.lib .card');await p.waitForTimeout(900);await p.screenshot({path:O+'home-phone.png'});ok('the library fits a phone',await p.evaluate(()=>document.getElementById('home').scrollWidth<=390));
+await b.close()})();

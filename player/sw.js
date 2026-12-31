@@ -1,6 +1,6 @@
 // Keeps the app on the device: it opens from the saved copy at once, online or offline, and fetches anything newer in the
 // background. Sounds never change, so they are kept for good; pieces are kept once opened.
-const C = 'solo-v1', SOUND = 'solo-sound-1';
+const C = 'solo-v2', SOUND = 'solo-sound-1';
 const stamp = r => (r.headers.get('etag') || r.headers.get('last-modified') || '').replace(/^W\//, '');
 const same = (a, b) => { if (a.byteLength !== b.byteLength) return false; const x = new Uint8Array(a), y = new Uint8Array(b); for (let i = 0; i < x.length; i++) if (x[i] !== y[i]) return false; return true; };
 const busy = new Map();
@@ -15,7 +15,7 @@ async function look(key) {
   if (changed) for (const p of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) p.postMessage('new version');
 }
 const home = () => self.registration.scope;
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.all([fresh(home()), ...['find.json', 'about.json', 'titles.json', 'sets.json'].map(f => fresh(home() + f).catch(() => {}))])); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.all([fresh(home()), fresh(home() + 'library.json').catch(() => {})])); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('solo-') && k !== C && k !== SOUND).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'check') e.waitUntil(fresh(home()).catch(() => {})); });
 const saved = async (e, key) => { const hit = await (await caches.open(C)).match(key); if (hit) { e.waitUntil(fresh(key).catch(() => {})); return hit; } const r = await fetch(e.request.mode === 'navigate' ? key : e.request); if (r.ok) { const k = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(key, k))); } return r; };

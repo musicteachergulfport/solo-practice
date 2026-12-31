@@ -1,27 +1,26 @@
 ---
 name: add-piece
-description: Add a requested piano piece to Solo Practice, from a request message such as "Add this piece to Solo Practice: ... Score to use: ...". Finds or reads the score, checks it, adds history and videos, publishes it, and answers with the link.
+description: Add a piano piece to Solo Practice from photos or a PDF the teacher attaches, for a request such as "Add this piece to Solo Practice from the attached pages: ...". Writes the piece out, checks it against the pages, publishes it and answers with the link.
 ---
-# Add a requested piece
+# Add a piece from its pages
 
-The teacher sends the request and expects a link back. Work through it without asking anything unless you are truly stuck.
-Do not ask about notes that differ between editions: follow the chosen score as printed.
+The teacher attaches pages, sends the request and expects a link back. Work through it without asking anything unless you are truly stuck.
+Do not ask about notes that differ between editions: follow the pages as printed.
 
-**Only what was asked for.** A request for one waltz, one study or one movement means that one, never the rest of its set. If a request names a whole set without a number, ask which one.
+**Only what was asked for:** "only No. 13" or "only measures 1 to 16" means just that, never everything on the pages.
 
-1. **Look first.** `python3 -I tools/catalog/lookup.py "<title> <composer>"` shows the piece, its id and any versions we already have. If a version exists and the request names no other score, answer with its link and stop.
-2. **Get the score.** The request names an IMSLP page or an Internet Archive item.
-   - Use the Internet Archive copy: `https://archive.org/details/imslp` holds much of IMSLP; `lookup.py` prints the item. Pages: `https://archive.org/download/<item>/page/n0_w2000.jpg`, `n1`, ...
-   - The request may already point at a page inside a book (`.../details/<item>/page/n44`): start there and page on to the number asked for.
-   - Nothing given or found? Hunt. `NODE_USE_ENV_PROXY=1 node tools/catalog/hunt.js Schubert Franz "Valses sentimentales" "d 779; op 50"` looks at titles and inside collected volumes. Much piano music is only in volumes called "Klavierwerke", "Pianoforte-Werke", "Oeuvres pour piano", "Album": give it the names in German, French and English (Waldszenen, Forest Scenes) and both numbers (D. 779 is Op. 50). If it misses, open the contents pages of the composer's volumes yourself.
-   - Look at the page before you use it: right piece, right number, and for **solo piano**. Many old sets are for four hands (pages marked Primo and Secondo, or "zu 4 Händen").
-   - IMSLP's robots.txt does not allow automatic PDF downloads. If there is no copy in the Archive, look for the same edition at the Library of Congress, Sibley Library or Wikimedia Commons. If there is none, ask the teacher to download the PDF from the IMSLP page and attach it.
-   - Never answer a "prove you are human" test and never copy a library in bulk.
-   - The **edition** must be public domain: published at least 95 years ago, or labelled "Public Domain" on its IMSLP page (the teacher's decision: that label is enough). The composer being long dead is not enough. Otherwise choose another edition of the same piece.
-   - Keep pages outside the repository (scratchpad). Never commit them.
-3. **Write it out.** `scores/<id>/score.txt`, format in `docs/FORMAT.md`; `scores/bach-anh-132/` is an example. For a piece from a set, name it so: `title: Waltz No. 1 in C major, from Valses sentimentales`, `catalogue: D. 779 No. 1`; the set's list then shows it as ready by itself (`scores/schubert-d779-1/` is an example, with a pickup and two repeated halves). Include `catalogue:`. Copy printed fingerings, not pencil marks. Leave out a finger number you cannot read.
-4. **Check it.** `python3 tools/score.py scores/<id>` checks the beats. Then engrave it, make a picture, and compare every line with the page, first the notes, then the fingerings on their own.
-5. **History and videos.** Add the Wikipedia article to `tools/catalog/wiki.txt` if there is one, and two performances to `videos.txt`: people playing on camera, live where possible, no falling-note videos. Run `about.py` and `videos.py`. State only what a source says.
-6. **Build and test.** `python3 tools/build.py` (it also renews the catalogue), then `tests/run.sh`.
-7. **Publish.** `tools/deploy.sh "Add <title>"` and check that it reports `live:`.
-8. **Answer** with the link `https://musicteachergulfport.github.io/solo-practice/#<id>` and one sentence to text back to the student. Mention at most the one or two measures you were unsure of.
+1. **Look first.** Is it already in `scores/`? Then answer with its link and stop.
+2. **Look at the pages.** Keep them outside the repository (scratchpad) and never commit them.
+   - No pages attached, or a page missing, cut off or too blurry to read? Say which page and what is wrong with it, in one sentence, and ask for it again. For a few unreadable spots carry on and mention them at the end.
+   - The pages must be for one player on two staves. If not (a duet, a song), say so.
+   - A student's name, address or handwriting on the page: do not repeat it anywhere.
+3. **May it be published?** Read the copyright line and the publisher. The page is public, so the edition must be public domain: published at least 95 years ago, or labelled "Public Domain" on its IMSLP page (the teacher's decision: that label is enough). An old composer is not enough.
+   - No date to be seen: look the edition up by publisher and plate number (IMSLP's page text, the Internet Archive).
+   - **A modern edition is not published, and its notes are not committed.** Is there an old edition of the same piece in the Internet Archive (archive.org/details/imslp, or inside volumes called "Klavierwerke", "Pianoforte-Werke", "Oeuvres")? Offer it: "This book is still under copyright. I can add the piece from an old edition instead." Otherwise make a private copy for the teacher: work in a copy of the project in the scratchpad, build, `python3 tools/preview.py <id> <title>.html`, and send that file.
+   - IMSLP: do not download PDFs from it, and never answer a "prove you are human" test.
+4. **Write it out.** `scores/<id>/score.txt`, format in `docs/FORMAT.md`. Id: composer and number, like `schubert-d779-1` (an example with a pickup, two repeated halves, two voices and fingerings). Header `licence: Public domain`. A piece from a set is named so: `title: Waltz No. 1 in C major, from Valses sentimentales`. Enlarge the pages line by line to read them. Copy printed fingerings, not pencil marks; leave out a finger number you cannot read.
+5. **Check it.** `python3 tools/score.py scores/<id>` checks the beats. Then build, make a picture, and compare every line with the page: first the notes, then the fingerings on their own.
+6. **Story and videos.** `scores/<id>/about.txt`, then `python3 -I tools/about.py <id>` (the file explains itself). State only what a source says. Two performances: people playing on camera, live where possible, no falling-note videos.
+7. **Build and test.** `python3 tools/build.py`, then `tests/run.sh`.
+8. **Publish.** `tools/deploy.sh "Add <title>"` and check that it reports `live:`.
+9. **Answer** with the link `https://musicteachergulfport.github.io/solo-practice/?p=<id>` and one sentence to text back to the student. Mention at most the one or two measures you were unsure of.
