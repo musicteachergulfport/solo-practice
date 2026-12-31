@@ -6,8 +6,6 @@ composer: Anonymous, long credited to J. S. Bach
 source: Bach-Gesellschaft edition, volume 43 part 2 (Leipzig, 1894), No. 36
 source-url: https://archive.org/details/bach-gesellschaft-ausgabe
 licence: Public domain
-# Compared note by note with the 1906 Batka edition (archive.org/details/johannsebastianb00bach_0), which differs in
-# three notes that look like misprints: m11 RH F4 for D4, m14 LH C natural for C sharp, m15 LH B flat for A.
 # The source prints no fingerings. Its right hand is in soprano clef; it is written in treble clef here.
 meter: 3/4
 key: -1
