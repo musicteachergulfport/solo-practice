@@ -1,0 +1,10 @@
+dist/
+tests/out/
+__pycache__/
+*.pdf
+*.jpg
+*.jpeg
+*.heic
+*.wav
+*.zip
+scores/*/score.musicxml

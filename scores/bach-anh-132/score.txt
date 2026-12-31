@@ -1,0 +1,73 @@
+# Format: docs/FORMAT.md
+title: Minuet in D minor
+catalogue: BWV Anh. 132
+collection: Notebook for Anna Magdalena Bach (1725)
+composer: Anonymous, long credited to J. S. Bach
+source: Bach-Gesellschaft edition, volume 43 part 2 (Leipzig, 1894), No. 36
+source-url: https://archive.org/details/bach-gesellschaft-ausgabe
+licence: Public domain
+# Compared note by note with the 1906 Batka edition (archive.org/details/johannsebastianb00bach_0), which differs in
+# three notes that look like misprints: m11 RH F4 for D4, m14 LH C natural for C sharp, m15 LH B flat for A.
+# The source prints no fingerings. Its right hand is in soprano clef; it is written in treble clef here.
+meter: 3/4
+key: -1
+tempo: 112
+trills: from above
+staff R: Right hand, treble
+staff L: Left hand, bass
+systems: 1 9
+
+=1
+R qA4 e[F5 E5 D5 C#5]
+L hD3 qE3
+=2
+R qD5 qA4 qBb4
+L hF3 qG3
+=3
+R e[C#4 E4 G4 Bb4 A4 G4]
+L hA3 qA2
+=4
+R qF4 e[E4 F4] qD4
+L qD3 qA2 qD2
+=5
+R qF4 e[Bb4( A4) D5( C5)]
+L qD3 qC3 qBb2
+=6
+R qF5{prall} e[E5 D5 C5 Bb4]
+L hA2 qE3
+=7
+R [eA4( sBb4 sC5)] qF4 qE4
+L qF3 qA2 qC3
+=8 [1 :|
+R h.F4
+L qF2 e[F3 E3 D3 C#3]
+=8 [2
+R h.F4
+L qF3 qC3 qF2
+=9 |:
+R qA5 e[F4 A5 G5 F5]
+L qF3 qA3 qBb3
+=10
+R [sE5( sF5 eG5)] hC5
+L q.C4 e[G3 E3 C3]
+=11
+R qF5 e[D4 F5 E5 D5]
+L qD3 qC3 qBb2
+=12
+R [sC#5( sD5 eE5)] hA4
+L e[A2 B2 C#3 D3 E3 F3]
+=13
+R e[A4 B4 C#5 D5 E5 F5]
+L qG3 qE3 qC#3
+=14
+R e[G5 E5 C#5 Bb5 A5 G5]
+L qA2 qA3 qC#4
+=15
+R [sF5( sE5 eD5)] qE5 qC#5
+L qD4 qG3 qA3
+=16 [1 :|
+R h.D5
+L qD3 e[D2 A2 D3 E3]
+=16 [2
+R h.D5
+L qD3 qA2 qD2

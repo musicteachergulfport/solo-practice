@@ -1,0 +1,23 @@
+title: Test
+composer: x
+source: x
+licence: x
+meter: 4/4
+key: 2
+tempo: 90
+staff R: Right hand, treble
+staff L: Left hand, bass
+=0 len:1
+R 3:2e[A4:1 B4:2 C#5:3]
+L qr
+D mf@1
+=1 |:
+R hD5F#5~ qD5F#5 &eG5 qF#5{tr} // hF#4 e[A4 G4 F#4 E4]
+L wD3A3
+D p@1 <@2:4
+=2 meter:3/4 key:0
+R qC5' qD5> qE5{fermata}
+L clef:treble hC4:5E4:3G4:1 clef:bass qC3
+=3 :|
+R h.C5
+L R
