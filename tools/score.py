@@ -71,7 +71,7 @@ def load(path):
         try:
             if line[0] == '=':
                 label, *fl = line[1:].split()
-                cur = dict(i=len(s['measures']), label=label, staves={}, clefs={}, start='|:' in fl, end=':|' in fl, volta=None, meter=None, key=None, tempo=None, double='||' in fl)
+                cur = dict(i=len(s['measures']), label=label, staves={}, clefs={}, start='|:' in fl, end=':|' in fl, volta=None, meter=None, key=None, tempo=None, double='||' in fl, fine='fine' in fl, dacapo='dacapo' in fl)
                 for f in fl:
                     if f[0] == '[': cur['volta'] = f[1:]
                     elif ':' in f and f not in ('|:', ':|'):
@@ -121,9 +121,18 @@ def validate(s):
                     tie[q] = ms if e['tie'] else None
                     if any(not 21 <= x <= 108 for x in ms): errs.append(f'{w}: note off the keyboard')
                     if ms and max(ms) - min(ms) > 16: errs.append(f'{w}: chord wider than a hand')
+    if any(m['dacapo'] for m in s['measures'][:-1]): errs.append('dacapo is only possible in the last measure')
+    if any(m['fine'] for m in s['measures']) and not s['measures'][-1]['dacapo']: errs.append('fine without dacapo in the last measure')
     for (k, _), v in slur.items():
         if v: errs.append(f'{k}: a slur never ends')
     return errs, n
+
+
+def dacapo(s, order=None):
+    """the measures in playing order (repeats: order) with the return to the beginning, up to Fine, without repeats"""
+    ms = s['measures']; order = list(order or range(len(ms)))
+    if not ms[-1]['dacapo']: return order
+    return order + list(range(next((m['i'] for m in ms if m['fine']), len(ms) - 1) + 1))
 
 
 def musicxml(s):
@@ -192,6 +201,8 @@ def musicxml(s):
                 if ev and ev[-1]['tie'] and i0 + 1 < len(s['measures']): s['measures'][i0 + 1].setdefault('tied', {})[k, vi] = [x['m'] for x in ev[-1]['notes']]
         for t, x in sorted(marks.get(i0, [])):
             o(f'<backup><duration>{int(m["L"]*DIV)}</duration></backup>' + (f'<forward><duration>{int(t*DIV)}</duration></forward>' if t else '') + f'<direction placement="below"><direction-type>{x}</direction-type><staff>1</staff></direction>' + (f'<forward><duration>{int((m["L"]-t)*DIV)}</duration></forward>' if t < m['L'] else ''))
+        for f, w in (('fine', 'Fine.'), ('dacapo', 'Da Capo.')):
+            if m[f]: o(f'<direction placement="below"><direction-type><words font-style="italic">{w}</words></direction-type><offset>{-int(m["beat"]*DIV)}</offset><staff>{len(ST)}</staff></direction>')
         last = i0 == len(s['measures']) - 1
         if m['end'] or last or m['double'] or (vol and vol != nxt): o('<barline location="right"><bar-style>' + ('light-heavy' if m['end'] or last else 'light-light' if m['double'] else 'regular') + '</bar-style>' + (f'<ending number="{vol}" type="{"stop" if m["end"] or last else "discontinue"}"/>' if vol and vol != nxt else '') + ('<repeat direction="backward"/>' if m['end'] else '') + '</barline>')
         o('</measure>')

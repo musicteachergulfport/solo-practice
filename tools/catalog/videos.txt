@@ -1,5 +1,7 @@
 # piece (id in find.json) | YouTube id | who plays, and where          people playing on camera, live on stage where possible; checked by videos.py
 bach-bwva132 | NmAtYPIcrls | Cory Hall
+bach-bwva126 | qsWEJR0GPiw | Cory Hall
+bach-bwva126 | 5XgEe0ZggG8 | Philippe Richard
 beethoven-woo59 | FW_KCau2iTI | Lang Lang, live in Paris, 2019
 beethoven-woo59 | yAsDLGjMhFI | Valentina Lisitsa, encore in Seoul
 petzold-bwva114 | 4Sx7iGB51sg | Magdalena Haubs

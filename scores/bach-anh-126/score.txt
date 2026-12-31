@@ -1,0 +1,76 @@
+# Format: docs/FORMAT.md
+title: Musette in D major
+catalogue: BWV Anh. 126
+collection: Notebook for Anna Magdalena Bach (1725)
+composer: Anonymous, long credited to J. S. Bach
+source: Bach-Gesellschaft edition, volume 43 part 2 (Leipzig, 1894), No. 22
+source-url: https://archive.org/details/bach-gesellschaft-ausgabe
+licence: Public domain
+# The source prints no fingerings and no tempo (the one here is only where the player opens). Its right hand is in soprano clef; it is written in treble clef here.
+meter: 2/4
+key: 2
+tempo: 88
+staff R: Right hand, treble
+staff L: Left hand, bass
+systems: 1 9 15
+
+=1
+R qA5 s[G5 F#5 E5 D5]
+L e[D2 D3 D2 D3]
+=2
+R qA5 s[G5 F#5 E5 D5]
+L e[D2 D3 D2 D3]
+=3
+R [sF#4 sG4 eA4] e[G4 F#4]
+L [sF#3 sG3 eA3] e[G3 F#3]
+=4
+R e[E4 A4 F#4 D4]
+L e[E3 A3 F#3 D3]
+=5
+R qA5 s[G5 F#5 E5 D5]
+L e[D2 D3 D2 D3]
+=6
+R qA5 s[G5 F#5 E5 D5]
+L e[D2 D3 D2 D3]
+=7
+R [sF#4 sG4 eA4] e[G4 F#4]
+L [sF#3 sG3 eA3] e[G3 F#3]
+=8 :| fine
+R e[E4 A4] qD4{fermata}
+L e[E3 A3] qD3{fermata}
+=9
+R [sC#5 sD5 eE5] [sC#5 sD5 eE5]
+L e[A2 A3 A2 A3]
+=10
+R e[A5 E5] qE5
+L e[A2 A3 A2 A3]
+=11
+R e[A5 E5 A5 E5]
+L e[A2 A3 A2 A3]
+=12
+R s[D5 C#5 B4 A4] e[B4 E4]
+L e[A2 A3 E2 E3]
+=13
+R e[E5 D#5 E4 Dn5~]
+L e[E2 E3 E2 E3]
+=14
+R e[D5 C#5 A5 G#5]
+L e[E2 E3 E2 E3]
+=15
+R e[E5 D#5 E4 Dn5~]
+L e[E2 E3 E2 E3]
+=16
+R e[D5 C#5 A5 G#5]
+L e[E2 E3 E2 E3]
+=17
+R s[E5 D#5 C#5 D#5] s[E5 D#5 C#5 D#5]
+L e[E2 E3 E2 E3]
+=18
+R e[E5 G#4 A4 Dn5]
+L e[E2 D3 C#3 D3]
+=19
+R [sC#5 sD5 eE5] e[A4 D4]
+L qE3 e[A2 D3]
+=20 dacapo
+R [sC#4 sD4 eE4] qA3
+L [sC#3 sD3 eE3] qA2

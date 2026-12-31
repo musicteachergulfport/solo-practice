@@ -20,5 +20,6 @@ await p.waitForSelector('.pick');const o=p.locator('.pick .nums .btn');ok('it as
 const body=decodeURIComponent((await p.getAttribute('.askb a','href')).split('body=')[1]),q=decodeURIComponent(body.match(/https:\/\/claude\S+/)[0]);
 ok('the request names only that waltz and the page',q.includes('Waltz No. 14 from Valses sentimentales, D.779 by Franz Schubert. Only this one, not the whole set. Score to use: https://archive.org/details/vol4/page/n2'),q.split('&q=')[1]);
 await p.goto(u+'#burgmuller-op100-2');await p.waitForSelector('.piece header a');ok('a piece leads to its set',/No\. 2 of 25/.test(await p.textContent('.piece header a')));await p.click('.piece header a');await p.waitForSelector('.part');ok('known names are shown',(await p.textContent('.part b')).includes('La candeur'));
+await p.setViewportSize({width:390,height:844});ok('on a phone the list comes before the history',await p.evaluate(()=>document.querySelector('.part').getBoundingClientRect().top<document.querySelector('.about').getBoundingClientRect().top));await p.screenshot({path:O+'set-phone.png'});await p.setViewportSize({width:1180,height:820});
 await p.goto(u+'#beethoven-op27-2');await p.waitForSelector('.card');ok('nothing is hunted when a score is ready, until asked',!(await p.textContent('.hunt .k')));
 await b.close()})();

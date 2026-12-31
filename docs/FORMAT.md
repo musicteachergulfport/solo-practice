@@ -4,7 +4,7 @@ One block per measure, one line per staff, so each line can be compared with the
 
 **Header:** `title`, `composer`, `source` (edition, place, year), `licence` are required. Also `catalogue`, `collection`, `source-url`, `fingering` (whose), `trills: from above`, `meter: 3/4`, `key: -1` (sharps +, flats -), `tempo` (quarter notes per minute), `systems: 1 9` (measures that begin a printed line), `staff R: Right hand, treble`, `staff L: Left hand, bass`.
 
-**Measure:** `=9 |:` with any of `|:` `:|` `||` `[1` `[2` (ending), `meter:2/4`, `key:2`, `tempo:80`, `len:1` (a pickup of one quarter). Two endings of measure 8 are written `=8 [1 :|` and `=8 [2`.
+**Measure:** `=9 |:` with any of `|:` `:|` `||` `[1` `[2` (ending), `meter:2/4`, `key:2`, `tempo:80`, `len:1` (a pickup of one quarter). Two endings of measure 8 are written `=8 [1 :|` and `=8 [2`. `dacapo` on the last measure goes back to the beginning, without repeats, up to the measure marked `fine`.
 
 **Notes:** length letter `w h q e s t x` (whole to 64th), dots, then notes with their sounding name: `qC#4`, `q.Bb3`. Always write the accidental that sounds, also when it is in the key signature. Chord: `qC4E4G4`. Rest: `qr`; whole measure `R`. A rest that is not printed (a second voice that enters late): `qz`. Force a printed natural: `qBn4`.
 - Beam: `e[F5 E5 D5]`; a different length inside: `e[C5 sD5 sE5]`. Triplet: `3:2e[C4 D4 E4]`. Repeat: `e[C4 G4]*3`. Grace note: `&eG5`.
