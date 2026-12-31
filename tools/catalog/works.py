@@ -32,12 +32,16 @@ def key(name, text):
     t = fold(text).replace('_', ' ')
     c = CAT.get(name)
     if c == 'bwv':
+        m = re.search(r'(?:sinfonia|(?:3|three)[ -]*part invention)s?[ ]*(?:n[or]?)?[ .]*(\d+)(?![ -]*part)', t)
+        if m and 'bwv' not in t and int(m[1]) < 16: return f'bwv{786 + int(m[1])}'
         m = re.search(r'(?:bwv|bmv)?[ .]*(?:anh|ahn|anhang)[ .a-z]*?(\d{2,3})', t)
         if m: return f'bwva{int(m[1])}'
-        m = re.search(r'(?:bwv|bmv)[ .:-]*(\d+)', t)
-        if m: return f'bwv{int(m[1])}'
+        m = re.search(r'(?:bwv|bmv)[ .:-]*(\d+)([a-e]?)(?![a-z])', t)
+        if m: return f'bwv{int(m[1])}{m[2]}'
     elif c == 'k':
         m = re.search(r'(?<![a-z])(?:kv|k|kochel)[ .:]*(\d+)', t)
+        if m and int(m[1]) in (1, 15) and name.endswith('Mozart'):   # the childhood notebooks: every piece has a letter
+            x = re.search(r'(?:kv|k|kochel)[ .:]*(?:1|15) ?([a-z]{1,2})(?![a-z])', t); return f'k{int(m[1])}' + (x[1] if x else '')
         if m: return f'k{int(m[1])}'
     elif c == 'hob':
         m = re.search(r'hob[a-z]*[ .:]*([ivx]+|\d+)[ .:/-]+(?:no?[ .]*)?(\d+)', t)
@@ -64,9 +68,9 @@ def famous(name, title):
 SONATAS = {14: 'op27/2', 8: 'op13', 20: 'op49/2', 19: 'op49/1', 23: 'op57', 21: 'op53', 17: 'op31/2', 1: 'op2/1', 2: 'op2/2', 3: 'op2/3', 4: 'op7', 5: 'op10/1', 6: 'op10/2', 7: 'op10/3', 9: 'op14/1', 10: 'op14/2', 11: 'op22', 12: 'op26', 13: 'op27/1', 15: 'op28', 16: 'op31/1', 18: 'op31/3', 22: 'op54', 24: 'op78', 25: 'op79', 26: 'op81', 27: 'op90', 28: 'op101', 29: 'op106', 30: 'op109', 31: 'op110', 32: 'op111'}
 def nice(k):
     """op27/2 -> Op. 27 No. 2"""
-    m = re.fullmatch(r'([a-z]+)(\d+)(?:/(\d+))?', k or '')
+    m = re.fullmatch(r'([a-z]+)(\d+[a-z]{0,2})(?:/(\d+))?', k or '')
     if not m: return ''
     p, a, b = m.groups()
-    if p == 'hob': return f'Hob. {next((r.upper() for r, v in ROMAN.items() if v == int(a)), a)}:{b}'
+    if p == 'hob': return f'Hob. {next((r.upper() for r, v in ROMAN.items() if str(v) == a), a)}:{b}'
     lab = dict(bwv='BWV ', bwva='BWV Anh. ', op='Op. ', k='K. ', d='D. ', s='S. ', l='L. ', hwv='HWV ', woo='WoO ', wq='Wq. ', z='Z. ').get(p)
     return (lab + a + (f' No. {b}' if b else '')) if lab else ''

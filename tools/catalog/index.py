@@ -78,7 +78,7 @@ for (c, k), v in g.items():
     f = W.KEYED.get((c, k)); s = scans(c, k, f and f['rx']); used |= {x for x in s if x in exact.get((c, k), [])}
     e = exact.get((c, k), []); t = f['title'] if f else None
     if not t and e: t = re.sub(r'\b(Op|K|Hob|BWV|HWV|No|Anh|D|S)\.(?=[\dXV])', r'\1. ', pages[e[0]][0]).replace('/300i', '')
-    if not t: t = (v[0]['title'] if v[0]['src'] == 'kern' else tidy(v[0]['title'], c) or v[0]['title']); n = W.nice(k); t += f', {n}' if n and n.lower().replace(' ', '') not in t.lower().replace(' ', '') else ''
+    if not t: t = (v[0]['title'] if v[0]['src'] == 'kern' else tidy(v[0]['title'], c) or v[0]['title']); n = W.nice(k); t += f', {n}' if n and re.sub(r'[\W_]|n[or](?=\W*\d)', '', n.lower()) not in re.sub(r'[\W_]|n[or](?=\W*\d)|kv(?=\W*\d)', lambda m: 'k' if m[0] == 'kv' else '', t.lower()) else ''
     vs = []
     for d in sorted(v, key=lambda d: (d['src'] != 'own', d['src'] != 'kern', d.get('mv') or 0, d.get('part', ''))):
         l = d.get('label') or (f"{d['mv']}. {d.get('mark') or 'movement ' + str(d['mv'])}" if d['src'] == 'kern' and d.get('mv') else d.get('mark') or t if d['src'] == 'kern' else tidy(d['title'], c) or t)

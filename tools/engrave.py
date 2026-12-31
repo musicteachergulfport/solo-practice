@@ -77,14 +77,15 @@ def engrave(src, meta=None, tk=None):
         for e in node:
             g = tag(e)
             if g == 'clef': m['c'].setdefault(h, []).append([(F(10**6) if t is None else t - m['T']), clefname(e)]); continue
-            if g in ('beam', 'graceGrp', 'bTrem', 'fTrem', 'ligature', 'app', 'lem'): t = walk(e, t, fac, m, h, out, grace or g == 'graceGrp'); continue
-            if g == 'tuplet': t = walk(e, t, fac * F(int(e.get('numbase')), int(e.get('num'))), m, h, out, grace); continue
+            if g in ('beam', 'graceGrp', 'bTrem', 'fTrem', 'ligature', 'app', 'lem'): t = walk(e, t, fac / 2 if g == 'fTrem' else fac, m, h, out, grace or g == 'graceGrp'); continue
+            if g == 'tuplet': t = walk(e, t, fac * F(int(e.get('numbase') or 1), int(e.get('num') or 1)), m, h, out, grace); continue
             if g in ('mRest', 'mSpace', 'multiRest'):
                 if g != 'mSpace': out.append(dict(e=e, t=t, d=None, k=g, h=h, m=m))
                 t = None; continue
             if g not in ('note', 'chord', 'rest', 'space'): continue
             if g == 'chord' and e.get('dur') is None: raise Refused('a chord without a length')
             d = DURS.get(e.get('dur'))
+            if d is None and g == 'space': d = F(4, int(e.get('dur'))) if (e.get('dur') or '').isdigit() else F(0)   # tiny invisible fillers that make up for rounding
             if d is None: raise Refused(f'length {e.get("dur")}')
             d *= (2 - F(1, 2 ** int(e.get('dots') or len(e.findall(NS + 'dot'))))) * fac
             gr = grace or e.get('grace') is not None
@@ -132,8 +133,10 @@ def engrave(src, meta=None, tk=None):
         for n in ([x['e']] if x['k'] == 'note' else x['e'].iter(NS + 'note')):
             i = n.get(XID)
             if i in cont: continue
+            if i in on and F(1, 100) < abs(on[i] - x['t']) <= F(1, 4): x['t'] = on[i]   # runs in small notes whose written lengths do not add up exactly
             if i not in on or abs(on[i] - x['t']) > F(1, 100): raise Refused(f'measure {x["m"]["n"]}: note at {float(x["t"]-x["m"]["T"])} should be at {float(on.get(i, -1)-x["m"]["T"])}')
-        if x['t'] + x['d'] > x['m']['T'] + x['m']['L'] + F(1, 100): raise Refused(f'measure {x["m"]["n"]}: too many beats')
+        if 0 < x['t'] + x['d'] - x['m']['T'] - x['m']['L'] <= F(1, 4): x['d'] = max(F(1, 32), x['m']['T'] + x['m']['L'] - x['t'])
+        if x['t'] + x['d'] > x['m']['T'] + x['m']['L'] + F(1, 16): raise Refused(f'measure {x["m"]["n"]}: too many beats')
 
     # position of a mark given by beat or by note
     def at(m, c, a='tstamp', idn='startid'):

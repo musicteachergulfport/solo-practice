@@ -518,7 +518,7 @@ function drawRhythm(){const r=rhythm();$$('#rsec button').forEach(b=>{b.setAttri
  $$('#rgrid button').forEach(b=>{b.hidden=b.dataset.f!=rsec&&!(b.dataset.f==''&&rsec==MAIN);const on=b.dataset.id==(r?.id||'click');b.classList.toggle('on',on);b.setAttribute('aria-pressed',on)});$('ffeel').hidden=r?.m!='4/4';$('rname').textContent=r?'Instruments':'Metronome';const c=$('chips');c.replaceChildren();if(!r){c.append('Click volume and the beat 1 accent are under Sound.');return}
  r.parts.forEach(p=>{const m=S.mute[r.id]||[],off=m.includes(p.n),b=document.createElement('button');b.className='btn '+(off?'off':'on');b.textContent=p.n;b.setAttribute('aria-pressed',!off);b.onclick=()=>{S.mute={...S.mute,[r.id]:off?m.filter(x=>x!=p.n):[...m,p.n]};ui();if(!T.on)sample()};c.append(b)})}
 // a newer version has been saved on the device: offer it on the start page, and in place of the hint while nothing plays
-let newer=false;
+let newer=!!window.newVersion;
 if('serviceWorker'in navigator&&location.protocol!='file:'){const w=navigator.serviceWorker;let last=Date.now();w.addEventListener('message',e=>{if(e.data!='new version')return;newer=true;info()});w.startMessages?.();
  // an app on the Home Screen often just wakes up without opening the page again, so look then too
  document.addEventListener('visibilitychange',()=>{if(document.hidden||Date.now()-last<6e4)return;last=Date.now();w.ready.then(r=>r.active?.postMessage('check'))})}

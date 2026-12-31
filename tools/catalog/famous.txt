@@ -124,7 +124,7 @@ Schumann | op15/7 | Träumerei (Dreaming), Op. 15 No. 7 | traumerei|traeumerei|r
 Liszt | s541/3 | Liebestraum No. 3, S. 541 | liebestr|love.?dream|dream of love
 Liszt | s141/3 | La campanella, S. 141 No. 3 | campanella
 Liszt | s172/3 | Consolation No. 3, S. 172 | consolation.*3
-Liszt | s244/2 | Hungarian Rhapsody No. 2, S. 244 | hungarian rhapsody.*2|rhapsod.*2
+Liszt | s244/2 | Hungarian Rhapsody No. 2, S. 244 | rhapsod[a-z]*,? *(n[or]?[ .]*)?2(?!\d)|s ?244[ /,]*(n[or]?[ .]*)?2(?!\d)
 Brahms | op39/15 | Waltz in A-flat major, Op. 39 No. 15 | waltz.*(a.?flat|15)
 Brahms | op118/2 | Intermezzo in A major, Op. 118 No. 2 | intermezzo.*118|intermezzo.*a major
 Brahms | op49/4 | Lullaby (Wiegenlied), Op. 49 No. 4 (arranged) | lullab|wiegenlied|cradle

@@ -15,11 +15,24 @@ import works as W
 MAX = 8
 csv.field_size_limit(10 ** 9)
 na = lambda s: '' if s in ('NA', None) else s.strip()
-BAD = re.compile(r"happy birthday|remix|medley|wannabe|inspir|homage|hommage|\btest|exercise in|\btab\b|unfinished|incomplete|excerpt|excercise|assignment|homework|theory|analysis|\bjig\b|in progress|\bwip\b|draft|practice|consecutive|\bduet|4 hands|four hands|vier hande|quatre mains|two pianos|2 pianos|concerto|flute|violin|viola\b|cello|clarinet|trumpet|horn\b|sax|guitar|ukulele|choir|satb|ttbb|quartet|quintet|trio\b(?!.*(menuet|minuet|scherzo))|recorder|harpsichord sound.*fugue only|psalm|hymn|\bmash|jazz|rock|swing|metal|lo-?fi|yeehaw|weird|bass line|harmoniz|fragment|my version|style of|a la mode|after (schubert|bach|chopin|mozart)|collaboration|variation on|theme from|anthem|[0-9a-f]{32}|skinner|nazareth passed|jesus of|labeaga|\b0?9[. ]\d|only part|wrong|parody|troll|meme|corrupt", re.I)
+BAD = re.compile(r"happy birthday|remix|medley|wannabe|inspir|homage|hommage|\btest|exercise in|\btab\b|unfinished|incomplete|excerpt|excercise|assignment|homework|theory|analysis|\bjig\b|in progress|\bwip\b|draft|practice|consecutive|\bduet|4 hands|four hands|vier hande|quatre mains|two pianos|2 pianos|concerto|flute|violin|viola\b|cello|clarinet|trumpet|horn\b|sax|guitar|ukulele|choir|satb|ttbb|quartet|quintet|trio\b(?!.*(menuet|minuet|scherzo))|recorder|harpsichord sound.*fugue only|psalm|hymn|\bmash|jazz|rock|swing|metal|lo-?fi|yeehaw|weird|bass line|harmoniz|fragment|my version|style of|a la mode|after (schubert|bach|chopin|mozart)|collaboration|variation on|theme from|anthem|[0-9a-f]{32}|skinner|nazareth passed|jesus of|labeaga|\b0?9[. ]\d|only part|wrong|parody|troll|meme|corrupt|a twist|reversal|\bcoda\b|\bbut in |on the kanon|submission|jay chou|\bcover\b", re.I)
 EASY = re.compile(r'easy|easier|beginner|simpl|facil|leicht|level ?[12]|for kids|primer|student', re.I)
 ARR = re.compile(r'\barr|transcri|piano solo version|\bin [a-g](b|#| flat| sharp)? (major|minor) version', re.I)
 MV = re.compile(r'(\d)(?:st|nd|rd|th|er|e|\.)? ?(?:mov|mvt|satz|mouv)|(?:mov|mvt|satz|mouvement|movement)[a-z]*[ .#:]*(\d|iii|ii|iv|i)\b|(first|second|third|fourth) mov', re.I)
+def tidy(t):
+    """a title as it should be read: repairs text saved in the wrong alphabet, drops remarks about the sound"""
+    def mend(m):
+        b = b''.join(c.encode('latin-1') if ord(c) < 256 else c.encode('cp1252', 'ignore') for c in m[0])
+        try: return b.decode('utf-8')
+        except ValueError: return m[0]
+    odd = '[\u0080-\u00bf\u0152\u0153\u0160\u0161\u0178\u017d\u017e\u0192\u02c6\u02dc\u2013-\u203a\u20ac\u2122]'
+    t = re.sub(f'[\u00c2-\u00df]{odd}|[\u00e0-\u00ef]{odd}{odd}', mend, t); t = re.sub('\u266d', '-flat', re.sub('\u266f', '-sharp', t)); t = re.sub('[\u0080-\u009f]', '', t)
+    t = re.sub(r'\s*\(A ?= ?415 ?hz\)|\s*[-(]?\s*ha[rsp]+[is]*chord sound\)?', '', t, flags=re.I)
+    t = re.sub(r'\b([ABDEG])\u00e2(?= m(?:ajor|inor))', r'\1-flat', t, flags=re.I)   # a flat sign of which only the first part is left
+    if re.search('[\u00d0\u00d1\u00d8\u00d9]', t): t = ' '.join(x for x in re.split(r' / | - ', t) if not re.search('[\u00d0\u00d1\u00d8\u00d9]', x))   # beyond repair
+    return re.sub(r'\s+', ' ', t).strip(' -/')
 def mov(t):
+    t = re.sub(r'\bop\.? ?\d+', '', t, flags=re.I)
     m = MV.search(t)
     if m: v = (m[1] or m[2] or m[3]).lower(); return dict(first=1, second=2, third=3, fourth=4, i=1, ii=2, iii=3, iv=4).get(v) or int(v)
 
@@ -38,7 +51,7 @@ def kern(folder):
             h = collections.defaultdict(str)
             for l in f.read_text(errors='replace').splitlines():
                 m = re.match(r'!!!([A-Z0-9]+):\s*(.*)', l)
-                if m and m[1] not in h: h[m[1]] = re.sub(r'<[^>]+>', '', html.unescape(m[2])).strip()
+                if m and m[1] not in h: h[m[1]] = re.sub(r'<sup>.*?</sup>|<[^>]+>', '', html.unescape(m[2])).strip()
             if 'ller' in h['COM'] and r.startswith('mozart'): continue
             t = h['OTL']; k = None; mv = re.sub(r'\D', '', h['OMV'] or '')
             if r.startswith('beet'): k = W.SONATAS.get(int(f.stem[6:8]))
@@ -95,12 +108,13 @@ def engraved(jobs, log):
 def main(pd, ext, only=''):
     C = list(kern(ext)) + list(trainer(ext)) + list(pdmx(pd)); C = [d for d in C if re.search(only, d['composer'])]
     for d in C:
-        c = d['composer']; k = d.pop('key', None) or W.key(c, d['text'])
-        if (c, k) not in W.KEYED: k = W.famous(c, d['text']) or k
+        c = d['composer']; k = d.pop('key', None) or W.key(c, d['text']); d['title'] = tidy(d['title'])
+        if (c, k) not in W.KEYED and not (k or '').startswith('bwv'): k = W.famous(c, d['text']) or k
         if c == 'Johann Sebastian Bach' and k in ('bwva114', 'bwva115'): c = d['composer'] = 'Christian Petzold'
         if d['src'] != 'kern': d['mv'] = mov(d['text'])
         d['key'] = k or 't:' + words(d['title'], c)
-    C = [d for d in C if d['key'] != 't:']
+    SKIP = {'QmZjz6EuyUKYTfqSDQRc1fds8dnV1vCTPS8yYuHaKaa5bU.mxl'}   # crashes the engraver
+    C = [d for d in C if Path(d['path']).name not in SKIP and d['key'] != 't:' and d['title']]
     print(len(C), 'candidates', collections.Counter(d['src'] for d in C), flush=True)
     tmp = pd / 'picked'; tmp.mkdir(exist_ok=True); want = {'mxl/' + d['path'].split('mxl/', 1)[-1]: d for d in C if d['src'] == 'pdmx'}
     if any(not (tmp / Path(n).name).exists() for n in want):
@@ -116,6 +130,7 @@ def main(pd, ext, only=''):
     out = root / 'scores/library'; out.mkdir(parents=True, exist_ok=True); old = json.loads((out / 'library.json').read_text()) if only and (out / 'library.json').exists() else []; lib = [d for d in old if not re.search(only, d['composer'])]
     for f in out.iterdir():   # start clean, except for the composers that are not looked at this time
         if f.name not in {d['file'] for d in lib}: f.unlink()
+    ids = {d['id'] for d in lib}
     for (c, k), v in sorted(g.items()):
         v.sort(key=lambda d: (d['src'] != 'kern', -(d['stars'] * min(d['votes'], 50) + min(d['views'], 20000) / 200))); seen, n = set(), collections.Counter()
         for d in v:
@@ -123,7 +138,8 @@ def main(pd, ext, only=''):
             if d['sound'] in seen or slot == 'other' and n[slot] >= MAX: continue
             seen.add(d['sound']); n[slot] += 1; f = Path(d['file'])
             i = '-'.join([re.sub(r'[^a-z]', '', W.fold(c).split(' (')[0].split()[-1] if c != 'Johann Strauss II' else 'strauss'), re.sub(r'[^a-z0-9]+', '-', k.removeprefix('t:'))[:30].strip('-'), d['sound'][:4]])
-            shutil.copy(f, out / (i + f.suffix)); lib.append(dict(id=i, file=i + f.suffix, **{x: y for x, y in d.items() if x not in ('path', 'text', 'file', 'sound', 'votes') and y not in (None, '', False)}))
+            if i in ids: continue   # the same music under two titles
+            ids.add(i); shutil.copy(f, out / (i + f.suffix)); lib.append(dict(id=i, file=i + f.suffix, **{x: y for x, y in d.items() if x not in ('path', 'text', 'file', 'sound', 'votes') and y not in (None, '', False)}))
     assert len({d['id'] for d in lib}) == len(lib), [k for k, n in collections.Counter(d['id'] for d in lib).items() if n > 1]
     (out / 'library.json').write_text('[\n' + ',\n'.join(json.dumps(d, ensure_ascii=False) for d in lib) + '\n]\n')
     print(len(lib), 'scores of', len({(d['composer'], d['key']) for d in lib}), 'pieces', round(sum(f.stat().st_size for f in out.iterdir()) / 1e6, 1), 'MB')
