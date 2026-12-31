@@ -25,7 +25,7 @@ New here:
 - Hear (Both, Right, Left, Off) is what the piano plays. RH and LH beside the staves switch a hand off altogether: silent, faded, not tested.
 - bpm counts the beat of the meter: a dotted quarter in 6/8, an eighth in 3/8. It opens at 100, or at the piece's own tempo if slower.
 - Rhythms have sections 4/4, 3/4 and 6/8. 2/4 and 2/2 use 4/4; 3/8 uses 3/4. Only the fitting section can be chosen.
-- Test Me never marks the extra keys of an ornament or a grace note as wrong, and does not judge fingering.
+- Test Me never puts a cross on a printed key played in its own place. It never marks the extra keys of an ornament or a grace note as wrong, and does not judge fingering.
 
 ## Traps
 - Verovio plays repeats out in its time map unless `expandNever` is set.

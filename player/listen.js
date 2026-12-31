@@ -76,7 +76,10 @@ function listenJudge(notes,say,o={}){
      ghost=q=>h.p>SURE&&q.p<(o.ghost??.98)&&Math.abs(q.m-h.m)<=4&&all.some(z=>[12,19,24].includes(q.m-z.m)&&Math.abs(z.t-q.t)<.03&&z.p>=YES),
      f=near.filter(q=>q.st!='right'&&q.p<YES&&Math.abs(q.m-h.m)<=5).sort(close)[0]||near.filter(ghost).sort(close)[0],
      tone=near.some(q=>q.p>=Math.min(YES,FAINT)&&[12,19,24,28,31,-12].includes(h.m-q.m));
-    if(f&&(f.st||t-h.at>HOLD)||(!f&&h.p>SURE&&!tone&&t-h.at>HOLD)){held.splice(i,1);extras.push(h);if(f){f.sub=true;if(f.p>=YES){f.hit=false;f.p=0;settle(f,'missed')}}say('extra',f||null,{m:h.m,at:h.at,for:f?.id})}else if(t-h.at>.5)held.splice(i,1)}},
+    if(f&&(f.st||t-h.at>HOLD)||(!f&&h.p>SURE&&!tone&&t-h.at>HOLD)){held.splice(i,1);
+     // a printed key in its own place is never a wrong key, even when that note was counted already; an ornament (len) strikes it several times
+     if(all.some(q=>{const d=h.at-q.t-shift;return q.m==h.m&&((d>-WIN-.05&&d<WIN+.05+(q.len||0))||Math.abs(h.at-due(q))<WIN+.05)}))continue;
+     extras.push(h);if(f){f.sub=true;if(f.p>=YES){f.hit=false;f.p=0;settle(f,'missed')}}say('extra',f||null,{m:h.m,at:h.at,for:f?.id})}else if(t-h.at>.5)held.splice(i,1)}},
   done(end=1e9){for(let i=all.length-1;i>=0;i--)if(!all[i].st&&due(all[i])>end)all.splice(i,1);for(const q of all)if(!q.st)settle(q,verdict(q));const c=k=>all.filter(q=>q.st==k).length;return{right:c('right'),missed:c('missed'),unsure:c('unsure'),extra:extras.length,total:all.length,shift}}}}
 /* unpacks player/ear.json */
 function listenModel(J){const s=atob(J.data),u=new Uint8Array(s.length);for(let i=0;i<s.length;i++)u[i]=s.charCodeAt(i);const q=new Int16Array(u.buffer),D=J.D,n=[D[0]*D[1],D[1]*D[2],D[2],D[1],D[2],1,D[0],D[0]];let p=0;

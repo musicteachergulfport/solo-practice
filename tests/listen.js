@@ -6,7 +6,7 @@ await Promise.all([0,1,2].map(async w=>{for(let c=w;c<cases.length;c+=3){const[p
  await p.addScriptTag({content:fs.readFileSync(R+'listen.js','utf8')});
  const r=await p.evaluate(async([J,part,a,z,bpm,seed,opt])=>{const rnd=()=>{seed=seed*16807%2147483647;return seed/2147483647},gs=()=>Math.sqrt(-2*Math.log(rnd()+1e-9))*Math.cos(6.283*rnd()),spq=60/bpm,t0=solo.TM[a-1].t,t1=solo.TM[z-1].t+solo.TM[z-1].l,EV=solo.EV,orig=EV.map(e=>({...e,ns:[...e.ns]}));
   const notes=[],keys=[],mine=EV.filter(e=>(!part||e.k==part)&&e.t>=t0&&e.t<t1);
-  for(const e of mine){const j=Math.max(-.08,Math.min(.08,gs()*.025)),ns=[];for(const m of e.ns){const n={id:notes.length,m,t:.3+(e.t-t0)*spq,k:'ok',j},near=new Set(orig.filter(q=>Math.abs(q.t-e.t)*spq<.35).flatMap(q=>q.ns)),x=rnd();
+  for(const e of mine){const j=Math.max(-.08,Math.min(.08,gs()*.025)),ns=[];for(const m of e.ns){const n={id:notes.length,m,t:.3+(e.t-t0)*spq,k:'ok',j,len:e.up?e.d*spq:0},near=new Set(orig.filter(q=>Math.abs(q.t-e.t)*spq<.35).flatMap(q=>q.ns)),x=rnd();
     if(e.up)[e.up,e.dn].forEach(m=>near.add(m));const alt=[1,-1,2,-2,3,-3].filter(d=>!near.has(m+d));if(x<.06&&alt.length){n.k='sub';const q=m+alt[Math.floor(rnd()*alt.length)];keys.push([n.t+j,q]);ns.push(q)}else if(x>.95)n.k='gone';else ns.push(m);notes.push(n)}e.ns=ns;e.t+=j/spq}
   const buf=await solo.render(a,z,bpm,part||null),x=new Float32Array(buf.length);for(let c=0;c<buf.numberOfChannels;c++){const d=buf.getChannelData(c);for(let i=0;i<x.length;i++)x[i]+=d[i]/2}
   // room, small microphone, noise, and a piano 12 cents flat

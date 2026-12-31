@@ -20,7 +20,7 @@ const toEl=(p,t)=>{const s=p.find(s=>t>=s.a-EPS&&t<s.b-EPS);return s?s.el+t-s.a:
 function wrongKey(c,f,h){const t=placeOf(c,h.at),n=f||c.notes.slice().sort((x,y)=>Math.abs(x.q-t)-Math.abs(y.q-t)||Math.abs(x.m-h.m)-Math.abs(y.m-h.m))[0],p=n&&n.heads[0];if(!p)return;
  const half=(G.staff[0][1]-G.staff[0][0])/8,x=f?p.x+330:xAt(t),y=p.y-(steps(h.m)-steps(n.m))*half,r=90;h.x=x;G.mk('path',{class:'ck cross',d:`M${x-r} ${y-r}l${2*r} ${2*r}M${x+r} ${y-r}l${-2*r} ${2*r}`},G.m[mOf(f?f.q:t)-1].el)}
 /* ---- the run ---- */
-const myNotes=(p)=>{const by=new Map;EV.filter(e=>e.o!='grace'&&!S.off.includes(e.k)&&toEl(p,e.t)!=null).forEach(e=>e.ns.forEach((m,i)=>{const k=e.t+'/'+m,h=G.heads.get(e.ids[i]);if(!by.has(k))by.set(k,{q:e.t,el:toEl(p,e.t),m,heads:[]});if(h)by.get(k).heads.push(h)}));return[...by.values()].sort((x,y)=>x.el-y.el||x.m-y.m).map((n,id)=>({...n,id}))};
+const myNotes=(p)=>{const by=new Map;EV.filter(e=>e.o!='grace'&&!S.off.includes(e.k)&&toEl(p,e.t)!=null).forEach(e=>e.ns.forEach((m,i)=>{const k=e.t+'/'+m,h=G.heads.get(e.ids[i]);if(!by.has(k))by.set(k,{q:e.t,el:toEl(p,e.t),m,d:e.up&&i==e.ns.length-1?e.d:0,heads:[]});if(h)by.get(k).heads.push(h)}));return[...by.values()].sort((x,y)=>x.el-y.el||x.m-y.m).map((n,id)=>({...n,id}))};
 /* the extra keys of ornaments and grace notes are never called wrong */
 const excused=c=>{const x=[];EV.forEach(e=>{const t=e.o&&toEl(c.path,e.t);if(t==null||!e.o)return;const a=t*c.spq;if(e.o=='grace')e.ns.forEach(m=>x.push([m,a-.4,a+.4]));else for(const d of[-2,-1,1,2])x.push([e.ns.at(-1)+d,a-.3,a+e.d*c.spq+.3])});return(m,at)=>{const t=at-c.t0-c.rt;return x.some(q=>q[0]==m&&t>q[1]&&t<q[2])}};
 async function check(){if(!ready||CK?.state=='opening'||T.on)return;clearMarks();const a=S.loop?S.a:TM[mi(Math.min(T.view??T.pos,END-.01))].t,b=S.loop?S.b:END,pt=path(a,b),c=CK={state:'opening',a,b,path:pt,edge:[],clicks:[],hold:[],delays:[],rec:[],notes:myNotes(pt)};
@@ -31,7 +31,7 @@ async function check(){if(!ready||CK?.state=='opening'||T.on)return;clearMarks()
   c.spq=60/S.bpm/U;c.bpm=S.bpm;c.state='run';T.check=c;tab=null;stopSample();T.on=true;seek(a);T.view=a;T.rep=1;T.q=[];T.time=ac.currentTime+.7;T.count=T.total=count(S.countIn||1,a);c.start=T.time+T.count*c.spq;T.rk=null;tick();raf();wake(true);ui()}
  catch(e){console.warn(e);c.ear?.close();CK={state:'error',say:e.name=='NotAllowedError'?'The microphone is not allowed. In Safari, tap the icon at the left of the address, then Website Settings, and set Microphone to Allow.':'The microphone could not be opened. '+e.message};ui()}}
 function listenFrom(c){const off=c.ear.offset();c.t0=c.start-off;c.heard=roundTrip(c.clicks.map(x=>x-off),c.edge);let keep;try{keep=+localStorage.getItem('solo:trip')||0;if(c.heard!=null)localStorage.setItem('solo:trip',c.heard)}catch(e){}c.rt=c.heard??(keep||.2);
- c.notes.forEach(n=>n.t=c.t0+n.el*c.spq);const lateBy=Math.max(.12,.2*c.spq*U);
+ c.notes.forEach(n=>{n.t=c.t0+n.el*c.spq;n.len=n.d*c.spq});const lateBy=Math.max(.12,.2*c.spq*U);
  c.judge=listenJudge(c.notes,(k,q,i)=>{if(k=='extra'){wrongKey(c,q,i);return}const late=k=='right'&&Math.abs(i.off)>lateBy?i.off:0;q.off=i.off;q.late=late;mark(q,k,late);if(k=='right'&&!late)c.delays.push(c.now+.07-i.at)},{shift:c.rt,learn:false,to:c.t0+(pathLen(c.path))*c.spq-.05,from:c.t0+c.rt-Math.min(.3,.45*c.spq*U),skip:excused(c)})}
 /* called by stop(): the end was reached, or Pause was pressed */
 function endCheck(){const c=T.check;T.check=null;c.ear.close();if(!c.judge){CK=null;tab='test';return}
