@@ -13,6 +13,10 @@ cat = root / 'catalog'; cat.mkdir(exist_ok=True)
 A = json.loads((cat / 'about.json').read_text()) if (cat / 'about.json').exists() else {}
 V = json.loads((cat / 'videos.json').read_text()) if (cat / 'videos.json').exists() else {}
 LIB = json.loads((root / 'scores/library/library.json').read_text())
+FIX = {i: (c, k, t) for i, c, k, t, _ in W.table('fix.txt', 5)}
+for d in LIB:
+    if d['id'] in FIX: d['composer'], d['key'], d['title'] = FIX[d['id']]
+NOTSOLO = set((cat / 'notsolo.txt').read_text().split()) if (cat / 'notsolo.txt').exists() else set()
 OWN = [json.loads(f.read_text()) for f in sorted((root / 'scores').glob('*/card.json'))]
 norm = lambda s: re.sub(r'[^a-z0-9]+', ' ', W.fold(s)).strip()
 slug = lambda c, k: re.sub(r'[^a-z0-9]+', '-', f"{'strauss' if c.startswith('Johann Strauss') else W.fold(c).split(' (')[0].split()[-1]}-{k.removeprefix('t:')}").strip('-')
@@ -24,7 +28,7 @@ for t in LISTS['imslp']:
     t = html.unescape(t); m = re.fullmatch(r'(.*?) \(([^()]*(?:\([^()]*\))?[^()]*)\)', t)
     if m: pages[t] = (m[1], m[2])
 arch = {}
-for i, t, c in LISTS['archive']: arch.setdefault((norm(html.unescape(t)), norm(html.unescape(c))), i)
+for i, t, c in LISTS['archive']: i in NOTSOLO or arch.setdefault((norm(html.unescape(t)), norm(html.unescape(c))), i)
 def name(who): p = who.split(', '); return ' '.join(p[1:] + p[:1])
 exact, coll, words = collections.defaultdict(list), collections.defaultdict(list), collections.defaultdict(list)
 known = {}
@@ -93,5 +97,24 @@ for full, (t, who) in pages.items():
 C = [dict(n=c, y=W.COMPOSERS[c]['years'], l=W.COMPOSERS[c]['land'], p=W.COMPOSERS[c]['period'], w=W.COMPOSERS[c]['wiki']) for c in comps]
 dump = lambda f, x: (cat / f).write_text(json.dumps(x, ensure_ascii=False, separators=(',', ':')) + '\n')
 dump('find.json', dict(composers=C, works=works)); dump('titles.json', rest)
+# the pieces inside each set: r = number -> our piece; of = our piece -> [set, number] (0: the page is the piece itself)
+SETS = json.loads((cat / 'setlist.json').read_text()); have = {(c, k): slug(c, k) for c, k in g}; of = {}
+for (c, k), l in exact.items():
+    for full in l:
+        e = SETS.get(full)
+        if not e: continue
+        if (c, k) in have: of.setdefault(have[c, k], [full, 0])
+        if e.get('mv') or not e.get('n'): continue
+        for i in range(1, e['n'] + 1):
+            if '/' not in k and (c, f'{k}/{i}') in have: x = have[c, f'{k}/{i}']; e.setdefault('r', {})[i] = x; of[x] = [full, i] if of.get(x, [0, 1])[1] else of[x]
+for full, e in SETS.items():
+    m = re.search(r'BWV (\d+)-(\d+)', full)
+    if m and int(m[2]) - int(m[1]) + 1 == e.get('n'):
+        for i in range(e['n']):
+            x = have.get(('Johann Sebastian Bach', f'bwv{int(m[1]) + i}'))
+            if x: e.setdefault('r', {})[i + 1] = x; of.setdefault(x, [full, i + 1])
+for e in SETS.values(): e['r'] = {i: x for i, x in e.get('r', {}).items() if next(w for w in works if w['id'] == x).get('v')} or None
+dump('sets.json', dict(of=of, sets={k: {a: b for a, b in e.items() if b} for k, e in SETS.items()}))
+print(sum(1 for e in SETS.values() if e.get('n')), 'sets,', sum(len(e['r'] or {}) for e in SETS.values()), 'of their pieces ready;', len(of), 'of our pieces know their set')
 print(len(works), 'pieces,', sum(len(w.get('v', [])) for w in works), 'playable scores;', sum(1 for w in works if w.get('v')), 'pieces ready;', sum(map(len, rest.values())), 'more titles;', sum(len(x) > 1 for r in rest.values() for x in r), 'with pages in the Archive;', sum(1 for w in works if w.get('w') or w.get('g')), 'pieces with an article')
 print('no scan found:', [w['t'] for w in works if w.get('r') and not w.get('s')])

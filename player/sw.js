@@ -15,7 +15,7 @@ async function look(key) {
   if (changed) for (const p of await self.clients.matchAll({ type: 'window', includeUncontrolled: true })) p.postMessage('new version');
 }
 const home = () => self.registration.scope;
-self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.all([fresh(home()), ...['find.json', 'about.json', 'titles.json'].map(f => fresh(home() + f).catch(() => {}))])); });
+self.addEventListener('install', e => { self.skipWaiting(); e.waitUntil(Promise.all([fresh(home()), ...['find.json', 'about.json', 'titles.json', 'sets.json'].map(f => fresh(home() + f).catch(() => {}))])); });
 self.addEventListener('activate', e => e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k.startsWith('solo-') && k !== C && k !== SOUND).map(k => caches.delete(k)))).then(() => clients.claim())));
 self.addEventListener('message', e => { if (e.data === 'check') e.waitUntil(fresh(home()).catch(() => {})); });
 const saved = async (e, key) => { const hit = await (await caches.open(C)).match(key); if (hit) { e.waitUntil(fresh(key).catch(() => {})); return hit; } const r = await fetch(e.request.mode === 'navigate' ? key : e.request); if (r.ok) { const k = r.clone(); e.waitUntil(caches.open(C).then(c => c.put(key, k))); } return r; };

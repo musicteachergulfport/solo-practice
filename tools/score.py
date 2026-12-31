@@ -20,7 +20,7 @@ ORN = dict(tr='trill-mark', prall='inverted-mordent', mord='mordent', turn='turn
 CLEFS = dict(treble=('G', 2, 0), bass=('F', 4, 0), alto=('C', 3, 0), tenor=('C', 4, 0), soprano=('C', 1, 0), treble8=('G', 2, 1), bass8=('F', 4, -1))
 P = r'[A-G](?:##|bb|#|b|n)?\d(?::[1-5](?:-[1-5])?)?'
 NOTE = re.compile(r'([A-G])(##|bb|#|b|n)?(\d)(?::([1-5](?:-[1-5])?))?')
-EVENT = re.compile(r"(&?)([whqestx])?(\.*)(r|(?:%s)+)((?:[()'_>^!~]|\{\w+\})*)$" % P)
+EVENT = re.compile(r"(&?)([whqestx])?(\.*)([rz]|(?:%s)+)((?:[()'_>^!~]|\{\w+\})*)$" % P)
 TOKEN = re.compile(r'clef:\w+|(?:\d+:\d+)?&?[whqestx]?\.*\[[^\]]*\](?:\*\d+)?|\S+')
 GROUP = re.compile(r'(?:(\d+):(\d+))?(&?)([whqestx]?)(\.*)\[(.*)\]$')
 midi = lambda s, a, o: 12 * (int(o) + 1) + STEP[s] + ALTER[a or '']
@@ -34,12 +34,12 @@ def event(tok, dur='', dots='', grace='', tup=None, beam=None):
     if not u: raise ValueError(f'"{tok}" has no length')
     d = DUR[u] * (2 - F(1, 2 ** len(dt)))
     if tup: d = d * tup[1] / tup[0]
-    notes = [] if body == 'r' else [dict(s=a, a=b or '', o=c, f=f, m=midi(a, b, c)) for a, b, c, f in NOTE.findall(body)]
+    notes = [] if body in 'rz' else [dict(s=a, a=b or '', o=c, f=f, m=midi(a, b, c)) for a, b, c, f in NOTE.findall(body)]
     words = re.findall(r'\{(\w+)\}', suf); sg = re.sub(r'\{\w+\}', '', suf)
     for w in words:
         if w not in ORN and w != 'fermata': raise ValueError(f'unknown sign {{{w}}}')
     return dict(d=F(0) if g else d, full=d, u=u, dots=len(dt), notes=notes, art=[ARTS[c] for c in sg if c in ARTS], orn=[ORN[w] for w in words if w in ORN],
-                fermata='fermata' in words, ss=sg.count('('), se=sg.count(')'), tie='~' in sg, grace=bool(g), tup=tup, beam=beam, tb='')
+                fermata='fermata' in words, ss=sg.count('('), se=sg.count(')'), tie='~' in sg, grace=bool(g), tup=tup, beam=beam, tb='', hide=body == 'z')
 
 
 def voice(text, L):

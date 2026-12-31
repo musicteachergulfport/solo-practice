@@ -1,0 +1,3 @@
+// The app's own hunt, from the command line:   NODE_USE_ENV_PROXY=1 node tools/catalog/hunt.js Schubert Franz "Valses sentimentales; Sentimental waltzes" "d 779; op 50"
+const hunt=require('../../player/hunt.js'),[who,first,names,nums='']=process.argv.slice(2);
+hunt({who,first,names:names.split(';').map(s=>s.trim()),nums:nums.split(';').map(s=>s.toLowerCase().match(/([a-z]+)\W*(\d+)(?:\D+(\d+))?/)).filter(Boolean).map(m=>[m[1],+m[2],m[3]&&+m[3]])},x=>console.log(`${x.t} (${x.y}) ${x.why=='inside'?'inside a volume':'title'}: https://archive.org/details/${x.a}/page/n${x.n}`)).then(n=>console.log(n,'found'));

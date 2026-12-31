@@ -1,0 +1,77 @@
+# Format: docs/FORMAT.md
+title: Waltz No. 1 in C major, from Valses sentimentales
+label: Waltz No. 1
+catalogue: D. 779 No. 1
+collection: 34 Valses sentimentales, Op. 50 (1825)
+composer: Franz Schubert
+source: Klavierwerke, volume 4: Dances (Vienna: Universal-Edition, 1928), p. 33
+source-url: https://archive.org/details/31761037562410/page/n44
+fingering: Universal Edition
+licence: Public domain
+meter: 3/4
+key: 0
+tempo: 150
+staff R: Right hand, treble
+staff L: Left hand, bass
+systems: 0 9
+
+=0 |: len:1.25
+R sG4:1 e[G4:1 A4]
+L sr qr
+D p@1
+=1
+R qG4 qE5:4G5:5 e[G4 A4]
+L qC3 qG3C4E4 qG3C4E4
+=2
+R qG4 qE5G5 e[C5 D5]
+L qC3 qG3C4E4 qG3C4E4
+=3
+R e[C5 A5C6 A5C6 F5 F5:1A5:5 D#5:2F#5:4]
+L qC3 qA3C4F4 qA3C4F4
+D <@1:2.3 >@2.5:3.8
+=4
+R q..E5:3G5:5 sG4 e[G4 A4]
+L qC3 qG3C4E4 qG3C4E4
+=5
+R qG4 qE5G5 e[G4 A4]
+L qC3 qG3C4E4 qG3C4E4
+=6
+R e[G4 A4 B4 C5:1] qG5:2( // hz e[D5 E5:1]
+L qC3 qG3C4E4 qG3C4E4
+=7
+R qG5:3) hG5:3( // qF5 e[F5 E5:2] qD5:1
+L qG2 qG3B3F4 qG3B3F4
+=8 len:1.75 :|
+R q..E5G5:3)
+L qC3 e.G3C4E4
+=8 |: len:1.25
+R sr e[C5:1 D5]
+L sr qr
+D mf@1
+=9
+R qr hA5> // qC5 e[E5 D5 C5 E5]
+L qA3 qC4E4 qC4E4
+=10
+R qr hG#5:5> // qB4 qE5:4 qB4:1
+L qE3 qB3E4G#4 qB3E4G#4
+D <@1:3.5
+=11
+R qr hGn5:5> // qBb4:2 e[E5:4 D5:3 C5:1 Bb4:2]
+L qC3 qBb3C4E4 qBb3C4E4
+D >@1:3.5
+=12
+R qr qA5> qC5:2 // qA4 qF5 qA4:1
+L qF3 qA3C4F4 qA3C4F4
+=13
+R qBn4:1D5:3 e[F5:1A5:5 E5:2G5:4 D5:1F5:3 E5:2G5:4]
+L qG2 qG3Bn3F4 qG3B3F4
+D p@1
+=14
+R qC5:1E5:2( qG5C6> qC5:1E5:2)
+L qC3 qG3C4E4 qG3C4E4
+=15
+R qD5:1F5:3 e[F5:1A5:5 E5:2G5:4 D5:1F5:3 E5:2G5:4]
+L qG2 qG3B3F4 qG3B3F4
+=16 len:1.75 :|
+R q..C5:1E5:2
+L qC3 e.G3C4E4

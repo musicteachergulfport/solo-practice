@@ -9,7 +9,7 @@ from concurrent.futures.process import BrokenProcessPool
 import engrave, score, works as W
 out = root / 'dist'; (out / 'pieces').mkdir(parents=True, exist_ok=True); P = root / 'player'
 page = (P / 'template.html').read_text()
-for k, f in dict(RHYTHMS='rhythms.js', LISTEN='listen.js', CHECK='check.js', FIND='find.js', BOOT='boot.js').items():
+for k, f in dict(RHYTHMS='rhythms.js', LISTEN='listen.js', CHECK='check.js', HUNT='hunt.js', FIND='find.js', BOOT='boot.js').items():
     assert page.count(f'%%{k}%%') == 1, k
     page = page.replace(f'%%{k}%%', (P / f).read_text())
 (out / 'index.html').write_text(page)
@@ -29,7 +29,7 @@ for d in sorted((root / 'scores').iterdir()):
         c = W.composer(h['composer'], h['title']); m = p['measures']
         (d / 'card.json').write_text(json.dumps(dict(id=d.name, src='own', composer=c, key=W.key(c, h['catalogue']), title=h['title'], label=h.get('label', h['title']), edition=h['source'], licence=h['licence'], url=h.get('source-url'), bars=len(m), meter='/'.join(map(str, m[0]['m'])), sharps=m[0]['k'], fingered=p['fingered'], checked=1), ensure_ascii=False, indent=1) + '\n')
 subprocess.run([sys.executable, '-I', str(root / 'tools/catalog/index.py')], check=True)
-for f in ('find.json', 'titles.json', 'about.json'):
+for f in ('find.json', 'titles.json', 'about.json', 'sets.json'):
     if (root / 'catalog' / f).exists(): shutil.copy(root / 'catalog' / f, out / f)
 # the library: outside scores, engraved once and kept until the score or the importer changes
 lib = root / 'scores/library'; stamp = hashlib.sha1((root / 'tools/engrave.py').read_bytes() + engrave.verovio.toolkit().getVersion().encode()).hexdigest()[:10]
