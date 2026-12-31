@@ -98,7 +98,7 @@ input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:#3d3
 .askb{max-width:560px;margin:8vh auto 0;font-size:18px;line-height:1.45}.askb blockquote{margin:16px 0;padding:14px 16px;background:var(--box);border-radius:12px}.askb .k{white-space:pre-wrap;overflow-wrap:anywhere;margin-top:12px}
 #find .part{display:flex;align-items:center;gap:10px;background:var(--box);border-radius:12px;padding:8px 8px 8px 14px;margin-bottom:8px;font-size:17px}.part b{flex:1;font-weight:600;line-height:1.3;overflow-wrap:anywhere}#find .part .btn,.part .go1{flex:none;min-width:98px}.part.hot{outline:3px solid #ffd257}
 .nums{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}#find .nums .btn{min-width:56px}#find .named .nums .btn{width:100%;justify-content:flex-start;text-align:left;white-space:normal;padding:8px 14px}.hunt .cards{margin:10px 0 14px}.hunt .k:empty{display:none}
-@media(max-width:1000px){.cols{display:flex;flex-direction:column}.cols aside{order:-1}}
+@media(max-width:1000px){.cols{display:flex;flex-direction:column}.cols:not(.set) aside{order:-1}}
 @media(max-width:640px){#find .part{flex-wrap:wrap}.part b{flex:1 0 100%}#find .part .btn,.part .go1{flex:1}#find{padding-left:16px;padding-right:16px}.grid,.cards{grid-template-columns:minmax(0,1fr)}.home h1{font-size:32px}.piece h1{font-size:23px}}
 </style></head><body>
 <div id="find" hidden></div>
@@ -940,7 +940,7 @@ const page=(d,hot)=>{
  col.append(E('h2',{},'Printed scores'),E('p',{class:'k'},w?.v?'Scanned pages of old editions. Look through them, or ask for one to be made playable.':e?'Look through the pages to find the one you want, then ask for it.':'Not playable yet. Look through the pages, then ask for the one you like.'));
  const h=hunting(d,E0,set,card,new Set(scans.map(s=>s[1]).filter(Boolean)));col.append(h.el,E('div',{class:'cards'},scans.map(s=>card(s))));if(!w?.v)h.run();
  if(!scans.length)col.append(E('button',{class:'btn wide',onclick:()=>ask('')},'Ask for this piece'));
- return E('div',{class:'piece'},E('header',{},E('button',{class:'btn sq','aria-label':'Back to the search',onclick:()=>{S.keep?history.back():location.hash=''}},'‹'),E('div',{},E('h1',{},d.t),E('p',{},d.who,of?.[1]&&[' · ',E('a',{href:'#t='+encodeURIComponent(full),onclick:()=>{S.keep=true}},`No. ${of[1]} of ${set}`)]))),E('div',{class:'cols'},col,E('aside',{},about(d,w),videos(d,w))))};
+ return E('div',{class:'piece'},E('header',{},E('button',{class:'btn sq','aria-label':'Back to the search',onclick:()=>{S.keep?history.back():location.hash=''}},'‹'),E('div',{},E('h1',{},d.t),E('p',{},d.who,of?.[1]&&[' · ',E('a',{href:'#t='+encodeURIComponent(full),onclick:()=>{S.keep=true}},`No. ${of[1]} of ${set}`)]))),E('div',{class:'cols'+(e&&!e.mv?' set':'')},col,E('aside',{},about(d,w),videos(d,w))))};
 /* ---------- the search page */
 const hash=d=>d.w?'#'+d.w.id:'#t='+encodeURIComponent(d.imslp);const want=d=>{const n=+(box.value.match(/\b(\d{1,3})\b(?!.*\d)/)||[])[1],e=!d.w&&SET.sets[d.imslp];return e?.n>1&&n&&n<=e.n&&!words(d.t).includes(''+n)?n:0};
 const item=d=>E('a',{class:'hit',href:hash(d),onclick:()=>{S.keep=true;S.hot=want(d)}},E('span',{class:'ht'},E('b',{},d.t),E('small',{},d.who)),d.w?.v?E('span',{class:'tag ok'},d.w.v.length>1?d.w.v.length+' scores ready':'Ready'):E('span',{class:'tag'},!d.w&&SET.sets[d.imslp]?.n>1&&!SET.sets[d.imslp].mv?SET.sets[d.imslp].h:d.a||d.w?.s?.some(s=>s[1])?'Printed pages':'Not ready yet'));
