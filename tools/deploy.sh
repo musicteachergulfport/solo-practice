@@ -5,7 +5,7 @@ set -e; cd "$(dirname "$0")/.."; [ -n "$1" ] || { echo 'usage: tools/deploy.sh "
 M="$1"; [ -n "$2" ] && M="$M
 
 $2"
-git fetch -q origin; git add -A; git status --short | head -20; git diff --cached --quiet || git commit -q -m "$M"
+git fetch -q origin '+refs/heads/*:refs/remotes/origin/*'; git add -A; git status --short | head -20; git diff --cached --quiet || git commit -q -m "$M"
 git push origin HEAD:main 2>&1 | tail -1
 # gh-pages holds exactly what is in dist/, without the test piece
 touch dist/.nojekyll; X=$(mktemp -u); export GIT_INDEX_FILE="$X"; D=$(git rev-parse --absolute-git-dir)

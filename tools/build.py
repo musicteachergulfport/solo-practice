@@ -48,6 +48,7 @@ def one(d):
             if not again: return d['id'], 'refused: ' + str(e), 0
 if (lib / 'library.json').exists():
     mf = out / 'pieces/made.json'   # which score and importer each piece was made from
+    if not mf.exists(): subprocess.run(['git', '-C', root, 'fetch', '-q', '--depth=1', 'origin', '+refs/heads/gh-pages:refs/remotes/origin/gh-pages'])   # may fail without a connection: then everything is engraved here
     if not mf.exists() and subprocess.run(['git', '-C', root, 'rev-parse', '-q', '--verify', 'origin/gh-pages'], capture_output=True).returncode == 0:   # a fresh copy of the project: take the finished pieces from the live site's branch
         a = subprocess.run(['git', '-C', root, 'archive', 'origin/gh-pages', 'pieces'], capture_output=True, check=True).stdout; subprocess.run(['tar', '-x', '-C', out, '--skip-old-files'], input=a, check=True)
     MARKS = json.loads(mf.read_text()) if mf.exists() else {}; L = json.loads((lib / 'library.json').read_text())
