@@ -1,0 +1,26 @@
+# piece (id in find.json) | YouTube id | who plays, and where          people playing on camera, live on stage where possible; checked by videos.py
+bach-bwva132 | NmAtYPIcrls | Cory Hall
+beethoven-woo59 | FW_KCau2iTI | Lang Lang, live in Paris, 2019
+beethoven-woo59 | yAsDLGjMhFI | Valentina Lisitsa, encore in Seoul
+petzold-bwva114 | 4Sx7iGB51sg | Magdalena Haubs
+debussy-l75-3 | -ip64cG7gK4 | Angela Hewitt, live at Koerner Hall, Toronto
+debussy-l75-3 | ilyxSDgxJyY | Junyan Chen, Classic FM Live
+debussy-l75-3 | -Teq8chFVos | Stanislav Bunin, live recital
+chopin-op9-2 | -7-iLKAWC0s | Elisabeth Leonskaja, live at Le Piano Symphonique
+chopin-op9-2 | z2IxTd99ifY | Anastasia Huppmann, live in concert
+beethoven-op27-2 | MTTdpaLomq0 | Mitsuko Uchida, live at the BBC Proms, 2020
+beethoven-op27-2 | DjFpnjU1eCQ | Valentina Lisitsa, live at WQXR
+satie-gym1 | cic1RNHXa-k | Pascal Rogé
+satie-gym1 | YGafDugE8Ek | Tiffany Poon, on stage in rehearsal
+joplin-entertainer | t9gzZJ344Co | Cory Hall
+mozart-k331 | VuBhhoJetLc | Federico Colli, encore in Leeds (Turkish March)
+mozart-k331 | 0HhBr0t4VJ0 | Lang Lang (Turkish March)
+mozart-k545 | Zd09lzBtryg | Sviatoslav Richter, live at the Barbican, London, 1989
+mozart-k545 | 9Iptw6Zg-K4 | Henry Y. H. Lin, live recital, 2024
+chopin-op28-4 | 9GNGAQUBByk | Eric Lu, Chopin Competition, Warsaw, 2015
+chopin-op28-4 | yvn4k1nYRaw | Khatia Buniatishvili, Verbier Festival, 2011
+bach-bwv846 | kOxi9vMDR0E | András Schiff
+burgmuller-op100-2 | k9Sj0wVjoig | Charles Szczepanek, slow and fast
+schumann-op15-7 | qq7ncjhSqtk | Vladimir Horowitz, encore in Moscow, 1986
+chopin-b150 | DFzV544BEzU | Greg Niemczuk, live in Skien, 2023
+chopin-b150 | j76vXRJqaWM | Tiffany Poon

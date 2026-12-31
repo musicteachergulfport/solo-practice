@@ -1,0 +1,87 @@
+# name | how it may be written (regular expression, without accents, lower case) | born-died | country | period | Wikipedia article
+# Only composers whose usual piano works were published in the United States' public domain period. "<1931" means: works published before 1931 only.
+Johann Sebastian Bach | j\.? ?s\.? ?bach|johann sebastian|^bach$|jean.sebastien | 1685-1750 | Germany | Baroque | Johann Sebastian Bach
+Carl Philipp Emanuel Bach | c\.? ?p\.? ?e\.? ?bach|philipp emanuel | 1714-1788 | Germany | Classical | Carl Philipp Emanuel Bach
+Johann Christian Bach | j\.? ?c\.? ?bach|johann christian bach | 1735-1782 | Germany | Classical | Johann Christian Bach
+Christian Petzold | pet?zold | 1677-1733 | Germany | Baroque | Christian Petzold (composer)
+George Frideric Handel | handel|haendel | 1685-1759 | Germany and England | Baroque | George Frideric Handel
+Domenico Scarlatti | (domenico |d\.? ?)?scarlatti | 1685-1757 | Italy and Spain | Baroque | Domenico Scarlatti
+Henry Purcell | purcell | 1659-1695 | England | Baroque | Henry Purcell
+François Couperin | (francois |f\.? ?)?couperin | 1668-1733 | France | Baroque | François Couperin
+Jean-Philippe Rameau | rameau | 1683-1764 | France | Baroque | Jean-Philippe Rameau
+Georg Philipp Telemann | telemann | 1681-1767 | Germany | Baroque | Georg Philipp Telemann
+Johann Pachelbel | pachelbel | 1653-1706 | Germany | Baroque | Johann Pachelbel
+Johann Krieger | johann krieger | 1651-1735 | Germany | Baroque | Johann Krieger
+Louis-Claude Daquin | daquin | 1694-1772 | France | Baroque | Louis-Claude Daquin
+Antonio Soler | (antonio|padre) soler | 1729-1783 | Spain | Classical | Antonio Soler
+Domenico Cimarosa | cimarosa | 1749-1801 | Italy | Classical | Domenico Cimarosa
+Joseph Haydn | haydn | 1732-1809 | Austria | Classical | Joseph Haydn
+Wolfgang Amadeus Mozart | (w\.? ?a\.? ?|wolfgang.*)mozart|^mozart$ | 1756-1791 | Austria | Classical | Wolfgang Amadeus Mozart
+Leopold Mozart | leopold mozart | 1719-1787 | Germany | Classical | Leopold Mozart
+Muzio Clementi | clementi | 1752-1832 | Italy and England | Classical | Muzio Clementi
+Jan Ladislav Dussek | dussek | 1760-1812 | Bohemia | Classical | Jan Ladislav Dussek
+Leopold Koželuch | kozeluch|kozeluh | 1747-1818 | Bohemia | Classical | Leopold Koželuch
+Daniel Gottlob Türk | \bturk\b | 1750-1813 | Germany | Classical | Daniel Gottlob Türk
+James Hook | james hook | 1746-1827 | England | Classical | James Hook (composer)
+Thomas Attwood | attwood | 1765-1838 | England | Classical | Thomas Attwood (composer)
+Anton Diabelli | diabelli | 1781-1858 | Austria | Classical | Anton Diabelli
+Friedrich Kuhlau | kuhlau | 1786-1832 | Germany and Denmark | Classical | Friedrich Kuhlau
+Ludwig van Beethoven | beethoven | 1770-1827 | Germany and Austria | Classical | Ludwig van Beethoven
+Johann Nepomuk Hummel | hummel | 1778-1837 | Austria | Classical | Johann Nepomuk Hummel
+John Field | john field | 1782-1837 | Ireland | Romantic | John Field (composer)
+Carl Czerny | czerny | 1791-1857 | Austria | Romantic | Carl Czerny
+Franz Schubert | schubert | 1797-1828 | Austria | Romantic | Franz Schubert
+Mikhail Glinka | glinka | 1804-1857 | Russia | Romantic | Mikhail Glinka
+Fanny Mendelssohn | fanny (mendelssohn|hensel) | 1805-1847 | Germany | Romantic | Fanny Mendelssohn
+Felix Mendelssohn | mendelssohn | 1809-1847 | Germany | Romantic | Felix Mendelssohn
+Friedrich Burgmüller | burgmuller | 1806-1874 | Germany and France | Romantic | Friedrich Burgmüller
+Frédéric Chopin | chopin | 1810-1849 | Poland and France | Romantic | Frédéric Chopin
+Robert Schumann | (robert |r\.? ?)schumann|^schumann$ | 1810-1856 | Germany | Romantic | Robert Schumann
+Clara Schumann | clara (wieck|schumann) | 1819-1896 | Germany | Romantic | Clara Schumann
+Franz Liszt | liszt | 1811-1886 | Hungary | Romantic | Franz Liszt
+Charles-Valentin Alkan | alkan\b | 1813-1888 | France | Romantic | Charles-Valentin Alkan
+Stephen Heller | heller | 1813-1888 | Hungary and France | Romantic | Stephen Heller
+Cornelius Gurlitt | gurlitt | 1820-1901 | Germany | Romantic | Cornelius Gurlitt (composer)
+Louis Köhler | kohler | 1820-1886 | Germany | Romantic | Louis Köhler
+Theodor Oesten | oesten | 1813-1870 | Germany | Romantic | Theodor Oesten
+Theodor Kullak | kullak | 1818-1882 | Germany | Romantic | Theodor Kullak
+Carl Reinecke | reinecke | 1824-1910 | Germany | Romantic | Carl Reinecke
+Heinrich Lichner | lichner | 1829-1898 | Germany | Romantic | Heinrich Lichner
+Gustav Lange | gustav lange | 1830-1889 | Germany | Romantic | Gustav Lange
+Louis Moreau Gottschalk | gottschalk | 1829-1869 | United States | Romantic | Louis Moreau Gottschalk
+Johannes Brahms | brahms | 1833-1897 | Germany and Austria | Romantic | Johannes Brahms
+Camille Saint-Saëns | saint.saens | 1835-1921 | France | Romantic | Camille Saint-Saëns
+Tekla Bądarzewska | badarzewska | 1829-1861 | Poland | Romantic | Tekla Bądarzewska
+Modest Mussorgsky | mus+orgsk[a-z]* | 1839-1881 | Russia | Romantic | Modest Mussorgsky
+Pyotr Ilyich Tchaikovsky | t?s?ch?aiko[vw]sk[a-z]*|чайковский | 1840-1893 | Russia | Romantic | Pyotr Ilyich Tchaikovsky
+Antonín Dvořák | dvorak | 1841-1904 | Bohemia | Romantic | Antonín Dvořák
+Edvard Grieg | grieg | 1843-1907 | Norway | Romantic | Edvard Grieg
+Gabriel Fauré | faure\b | 1845-1924 | France | Romantic | Gabriel Fauré
+Moritz Moszkowski | moszkowski | 1854-1925 | Germany and Poland | Romantic | Moritz Moszkowski
+Anatoly Lyadov | l[iy]adov | 1855-1914 | Russia | Romantic | Anatoly Lyadov
+Christian Sinding | sinding | 1856-1941 | Norway | Romantic | Christian Sinding | <1931
+Cécile Chaminade | chaminade | 1857-1944 | France | Romantic | Cécile Chaminade | <1931
+Isaac Albéniz | albeniz | 1860-1909 | Spain | Romantic | Isaac Albéniz
+Edward MacDowell | mac ?dowell | 1860-1908 | United States | Romantic | Edward MacDowell
+Anton Arensky | arensky | 1861-1906 | Russia | Romantic | Anton Arensky
+Claude Debussy | debussy | 1862-1918 | France | Impressionist | Claude Debussy
+Ernesto Nazareth | nazareth | 1863-1934 | Brazil | Romantic | Ernesto Nazareth | <1931
+Erik Satie | satie\b | 1866-1925 | France | Early modern | Erik Satie
+Enrique Granados | granados | 1867-1916 | Spain | Romantic | Enrique Granados
+Amy Beach | amy (m\.? ?c\.? ?)?(cheney )?beach|h\.? ?h\.? ?a\.? beach | 1867-1944 | United States | Romantic | Amy Beach | <1931
+Scott Joplin | joplin | 1868-1917 | United States | Ragtime | Scott Joplin
+Joseph Lamb | joseph (f\.? )?lamb | 1887-1960 | United States | Ragtime | Joseph Lamb (composer) | <1931
+James Scott | james scott | 1885-1938 | United States | Ragtime | James Scott (composer) | <1931
+Alexander Scriabin | s[ck]r[iy]abin | 1872-1915 | Russia | Early modern | Alexander Scriabin
+Sergei Rachmaninoff | ra(ch|kh)maninov|rachmaninof+|rachmaninow | 1873-1943 | Russia | Romantic | Sergei Rachmaninoff | <1931
+Maurice Ravel | ravel\b | 1875-1937 | France | Impressionist | Maurice Ravel | <1931
+Samuel Coleridge-Taylor | coleridge.taylor | 1875-1912 | England | Romantic | Samuel Coleridge-Taylor
+Vladimir Rebikov | rebikov | 1866-1920 | Russia | Early modern | Vladimir Rebikov
+Samuel Maykapar | ma[iy]kapar | 1867-1938 | Russia | Romantic | Samuel Maykapar | <1931
+Franz Hünten | hunten | 1792-1878 | Germany | Romantic | Franz Hünten
+Ludvig Schytte | schytte | 1848-1909 | Denmark | Romantic | Ludvig Schytte
+Giovanni Battista Pescetti | pescetti | 1704-1766 | Italy | Baroque | Giovanni Battista Pescetti
+Charles-Louis Hanon | hanon\b | 1819-1900 | France | Romantic | Charles-Louis Hanon
+John Philip Sousa | sousa\b | 1854-1932 | United States | Romantic | John Philip Sousa | <1931
+Johann Strauss II | (johann )?strauss (ii|jr|sohn)|johann strauss | 1825-1899 | Austria | Romantic | Johann Strauss II
+# Not listed on purpose: Béla Bartók (Mikrokosmos and his revised editions are still protected).

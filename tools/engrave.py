@@ -5,7 +5,7 @@ usage: engrave.py score.musicxml out.json[.gz] [title=... composer=... ...]
 The onset of every note is worked out twice, from the written lengths and from Verovio's own time map; if they differ the score
 is refused. A score is also refused when it is not for one player on two staves. See docs/BUILDING.md for the format of the result.
 """
-import gzip, json, re, sys, xml.etree.ElementTree as ET
+import base64, gzip, json, re, sys, xml.etree.ElementTree as ET
 from fractions import Fraction as F
 from pathlib import Path
 import verovio
@@ -13,6 +13,7 @@ NS, XID = '{http://www.music-encoding.org/ns/mei}', '{http://www.w3.org/XML/1998
 STAC, TEN, ACC, SLUR, LIFT = 1, 2, 4, 8, 16
 DURS = {'breve': F(8), 'long': F(16), **{str(2 ** i): F(4, 2 ** i) for i in range(9)}}
 STEPS = dict(c=0, d=2, e=4, f=5, g=7, a=9, b=11)
+ET.register_namespace('', NS[1:-1])
 class Refused(Exception): pass
 tag = lambda e: e.tag.replace(NS, '')
 num = lambda x: round(float(x), 5) if x % 1 else int(x)
@@ -24,9 +25,14 @@ def toolkit():
                        mnumInterval=0, spacingStaff=8, svgViewBox=True, spacingNonLinear=.6, spacingLinear=.22, xmlIdSeed=7, expandNever=True))
     return tk
 
+CLOCK = []
+def clock():
+    if not CLOCK: CLOCK.append(toolkit())
+    return CLOCK[0]
+
 def engrave(src, meta=None, tk=None):
     src = Path(src); tk = tk or toolkit()
-    ok = tk.loadZipDataBuffer(src.read_bytes()) if src.suffix == '.mxl' else tk.loadData(re.sub(r'<print [^>]*new-page[^>]*/>', '<print new-system="yes"/>', src.read_text()))
+    ok = tk.loadZipDataBase64(base64.b64encode(src.read_bytes()).decode()) if src.suffix == '.mxl' else tk.loadData(re.sub(r'<print [^>]*new-page[^>]*/>', '<print new-system="yes"/>', src.read_text()))
     if not ok: raise Refused('Verovio cannot read it')
     if tk.getPageCount() != 1: raise Refused(f'{tk.getPageCount()} pages')
     mei = ET.fromstring(tk.getMEI()); up = {c: p for p in mei.iter() for c in p}
@@ -34,7 +40,14 @@ def engrave(src, meta=None, tk=None):
     if len(defs) != 2: raise Refused(f'{len(defs)} staves')
     if len(list(mei.iter(NS + 'mdiv'))) > 1: raise Refused('several movements in one file')
     names = [d.get('n') for d in defs]; hand = {names[0]: 'R', names[1]: 'L'}
-    tmap = tk.renderToTimemap(dict(includeMeasures=True, includeRests=True))
+    # Verovio lets grace notes and rolled chords push the next note later; the clock is read from a copy without them
+    pure = ET.fromstring(tk.getMEI()); drop = ('graceGrp', 'arpeg', 'trill', 'mordent', 'turn', 'tempo', 'fermata')
+    if any(isinstance(e.tag, str) and (tag(e) in drop or e.get('grace')) for e in pure.iter()):
+        for p in list(pure.iter()):
+            for c in list(p):
+                if isinstance(c.tag, str) and (tag(c) in drop or c.get('grace')): p.remove(c)
+        t2 = clock(); t2.setOptions(dict(xmlIdSeed=7)); t2.loadData(ET.tostring(pure, encoding='unicode')); tmap = t2.renderToTimemap(dict(includeMeasures=True, includeRests=True))
+    else: tmap = tk.renderToTimemap(dict(includeMeasures=True, includeRests=True))
     on, mon = {}, {}
     for x in tmap:
         q = F(x['qstamp']).limit_denominator(1920)
@@ -63,7 +76,7 @@ def engrave(src, meta=None, tk=None):
         """notes, chords and rests of one voice in order; returns the time after them"""
         for e in node:
             g = tag(e)
-            if g == 'clef': m['c'].setdefault(h, []).append([t - m['T'], clefname(e)]); continue
+            if g == 'clef': m['c'].setdefault(h, []).append([(F(10**6) if t is None else t - m['T']), clefname(e)]); continue
             if g in ('beam', 'graceGrp', 'bTrem', 'fTrem', 'ligature', 'app', 'lem'): t = walk(e, t, fac, m, h, out, grace or g == 'graceGrp'); continue
             if g == 'tuplet': t = walk(e, t, fac * F(int(e.get('numbase')), int(e.get('num'))), m, h, out, grace); continue
             if g in ('mRest', 'mSpace', 'multiRest'):

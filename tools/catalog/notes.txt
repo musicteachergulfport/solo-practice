@@ -1,0 +1,6 @@
+# piece (id) | name shown in place of the composer's, or empty | a sentence for the top of the history
+bach-bwva113 | Anonymous (long credited to J. S. Bach) | The notebook gives no composer for this piece. It was long printed as Bach's.
+bach-bwva116 | Anonymous (long credited to J. S. Bach) | The notebook gives no composer for this piece. It was long printed as Bach's.
+bach-bwva126 | Anonymous (long credited to J. S. Bach) | The notebook gives no composer for this piece. It was long printed as Bach's.
+bach-bwva119 | Anonymous (long credited to J. S. Bach) | The notebook gives no composer for this piece. It was long printed as Bach's.
+bach-bwva132 | Anonymous (long credited to J. S. Bach) | The notebook gives no composer for this piece. It was long printed as Bach's.
