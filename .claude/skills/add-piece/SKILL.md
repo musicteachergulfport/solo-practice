@@ -12,7 +12,7 @@ Do not ask about notes that differ between editions: follow the chosen score as 
    - Use the Internet Archive copy: `https://archive.org/details/imslp` holds much of IMSLP; `lookup.py` prints the item. Pages: `https://archive.org/download/<item>/page/n0_w2000.jpg`, `n1`, ...
    - IMSLP's robots.txt does not allow automatic PDF downloads. If there is no copy in the Archive, look for the same edition at the Library of Congress, Sibley Library or Wikimedia Commons. If there is none, ask the teacher to download the PDF from the IMSLP page and attach it.
    - Never answer a "prove you are human" test and never copy a library in bulk.
-   - The **edition** must be public domain in the United States: published at least 95 years ago. The composer being long dead is not enough. If it is newer, choose an older edition of the same piece.
+   - The **edition** must be public domain: published at least 95 years ago, or labelled "Public Domain" on its IMSLP page (the teacher's decision: that label is enough). The composer being long dead is not enough. Otherwise choose another edition of the same piece.
    - Keep pages outside the repository (scratchpad). Never commit them.
 3. **Write it out.** `scores/<id>/score.txt`, format in `docs/FORMAT.md`; `scores/bach-anh-132/` is an example. Include `catalogue:`. Copy printed fingerings, not pencil marks. Leave out a finger number you cannot read.
 4. **Check it.** `python3 tools/score.py check scores/<id>/score.txt` checks the beats. Then engrave it, make a picture, and compare every line with the page, first the notes, then the fingerings on their own.

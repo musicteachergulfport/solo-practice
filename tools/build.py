@@ -24,7 +24,9 @@ for d in sorted((root / 'scores').iterdir()):
     meta = dict(id=d.name, title=h['title'], composer=h['composer'], source=h['source'], licence=h['licence'], **{k.replace('-', '_'): h[k] for k in ('catalogue', 'collection', 'source-url', 'fingering') if k in h})
     if h.get('trills') == 'from above': meta['above'] = 1
     if s.get('tempo'): meta['tempo'] = s['tempo']
-    p = engrave.engrave(d / 'score.musicxml', meta, tk); print(d.name, engrave.save(p, out / 'pieces' / f'{d.name}.json.gz')[1] // 1000, 'KB')
+    p = engrave.engrave(d / 'score.musicxml', meta, tk)
+    if s['measures'][-1]['dacapo']: p['order'] = score.dacapo(s, p.get('order'))
+    print(d.name, engrave.save(p, out / 'pieces' / f'{d.name}.json.gz')[1] // 1000, 'KB')
     if d.name[0] != '_' and 'catalogue' in h:   # what the catalogue says about our own transcriptions
         c = W.composer(h['composer'], h['title']); m = p['measures']
         (d / 'card.json').write_text(json.dumps(dict(id=d.name, src='own', composer=c, key=W.key(c, h['catalogue']), title=h['title'], label=h.get('label', h['title']), edition=h['source'], licence=h['licence'], url=h.get('source-url'), bars=len(m), meter='/'.join(map(str, m[0]['m'])), sharps=m[0]['k'], fingered=p['fingered'], checked=1), ensure_ascii=False, indent=1) + '\n')
